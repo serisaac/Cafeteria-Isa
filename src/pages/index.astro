@@ -1,0 +1,548 @@
+---
+import Layout from "./Layout.astro"
+---
+
+<Layout title="Cafetería Isa 🦝">
+  <main>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="/" class="nav-logo">
+        <img src="/img/machapaCoffe.png" alt="Logo" />
+        <span>Cafeter&iacute;a Isa</span>
+      </a>
+      <div class="nav-links">
+        <a href="/menu">Men&uacute;</a>
+        <div id="nav-auth">
+          <a href="/login"  class="btn-nav-ghost">Iniciar sesi&oacute;n</a>
+          <a href="/registro" class="btn-nav-solid">Registrarse</a>
+        </div>
+        <div id="nav-user" style="display:none">
+          <a href="/perfil" class="btn-nav-ghost">Mi perfil</a>
+          <button id="btn-logout" class="btn-nav-solid">Salir</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-tag">☕ Bienvenido</span>
+        <div class="hero-logo">
+          <img src="/img/machapaCoffe.png" alt="Logo Cafetería Isa" />
+        </div>
+        <h1>Cafetería Isa</h1>
+        <p>Café artesanal preparado con amor, <br/>una taza a la vez.</p>
+        <a href="/menu" class="btn">Ver menú →</a>
+      </div>
+      <div class="hero-overlay"></div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about">
+      <div class="about-inner">
+        <div class="section-badge">Nuestra historia</div>
+        <h2>Sobre nosotros</h2>
+        <p>
+          En Cafetería Isa ofrecemos café de especialidad,
+          postres artesanales y un ambiente acogedor para
+          disfrutar cada momento.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="products">
+      <div class="section-badge">Lo mejor de casa</div>
+      <h2>Favoritos de la casa</h2>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="/img/Cappuccino.webp" alt="Cappuccino" />
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Cappuccino</h3>
+            <p>Café con leche espumosa.</p>
+            <span class="card-price">$55</span>
+          </div>
+        </div>
+
+        <div class="card card--featured">
+          <div class="card-img-wrap">
+            <img src="/img/Latte.webp" alt="Latte" />
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Latte</h3>
+            <p>Suave y cremoso.</p>
+            <span class="card-price">$58</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="/img/Americano.webp" alt="Americano" />
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Americano</h3>
+            <p>Clásico e intenso.</p>
+            <span class="card-price">$45</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta-inner">
+        <span class="cta-icon">🦝</span>
+        <h2>¿Listo para ordenar?</h2>
+        <p>Haz tu pedido ahora y disfruta de nuestros sabores únicos.</p>
+        <a href="/menu" class="btn btn--light">Ir al menú →</a>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --espresso:   #2c1a0e;
+    --mocha:      #6f4e37;
+    --latte:      #c9a27a;
+    --cream:      #f7f0e6;
+    --foam:       #fdfaf5;
+    --gold:       #e8a838;
+    --text:       #3a2518;
+    --text-light: #7a6352;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(44,26,14,0.92);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,162,122,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+  }
+
+  .nav-logo img {
+    width: 100px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-links > a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links > a:hover { color: var(--gold); }
+
+  .btn-nav-ghost {
+    color: rgba(255,255,255,0.85) !important;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-nav-ghost:hover { border-color: var(--gold); color: var(--gold) !important; }
+
+  .btn-nav-solid {
+    background: var(--gold);
+    color: var(--espresso) !important;
+    border: none;
+    padding: 0.4rem 1.1rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .btn-nav-solid:hover { background: #f5bc4a; }
+
+  #nav-auth, #nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  main {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: var(--foam);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(160deg, #2c1a0e 0%, #6f4e37 50%, #3e2723 100%);
+    text-align: center;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  /* Patrón decorativo de fondo */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(232,168,56,0.12) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(201,162,122,0.10) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 110%, rgba(232,168,56,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    padding: 2rem;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,168,56,0.2);
+    border: 1px solid rgba(232,168,56,0.45);
+    color: #f5d48e;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-logo {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-logo img {
+    width: 200;
+    height: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45));
+    animation: floatRaccoon 3.5s ease-in-out infinite;
+  }
+
+  @keyframes floatRaccoon {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.82);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  /* ── BUTTON ── */
+  .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--espresso);
+    padding: 0.8rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 20px rgba(232,168,56,0.4);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background: #f5bc4a;
+    box-shadow: 0 8px 28px rgba(232,168,56,0.5);
+  }
+
+  .btn--light {
+    background: #fff;
+    color: var(--espresso);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .btn--light:hover {
+    background: var(--cream);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+  }
+
+  /* ── BADGE ── */
+  .section-badge {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--latte);
+    color: var(--mocha);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .about-inner {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--espresso);
+    margin-bottom: 1rem;
+  }
+
+  .about p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: var(--cream);
+  }
+
+  .products h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--espresso);
+    margin-bottom: 2.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.8rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(44,26,14,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(44,26,14,0.15);
+  }
+
+  .card--featured {
+    border: 2px solid var(--gold);
+    transform: scale(1.03);
+  }
+
+  .card--featured:hover {
+    transform: scale(1.03) translateY(-6px);
+  }
+
+  .card-img-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .card:hover .card-img-wrap img {
+    transform: scale(1.06);
+  }
+
+  .card-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44,26,14,0.25) 0%, transparent 60%);
+  }
+
+  .card-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--espresso);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-body p {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .card-price {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--mocha);
+    background: var(--cream);
+    border: 1px solid var(--latte);
+    padding: 0.25rem 0.8rem;
+    border-radius: 100px;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    background: linear-gradient(135deg, var(--espresso) 0%, var(--mocha) 100%);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(232,168,56,0.18) 0%, transparent 65%);
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  .cta p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  import { createClient } from '@supabase/supabase-js'
+  const supabase = createClient(
+    import.meta.env.PUBLIC_SUPABASE_URL,
+    import.meta.env.PUBLIC_SUPABASE_ANON_KEY
+  )
+
+  // Mostrar botones según si hay sesión activa
+  async function checkAuth() {
+    const { data: { user } } = await supabase.auth.getUser()
+    const navAuth = document.getElementById('nav-auth') as HTMLElement
+    const navUser = document.getElementById('nav-user') as HTMLElement
+
+    if (user) {
+      navAuth.style.display = 'none'
+      navUser.style.display = 'flex'
+    } else {
+      navAuth.style.display = 'flex'
+      navUser.style.display = 'none'
+    }
+  }
+
+  document.getElementById('btn-logout')?.addEventListener('click', async () => {
+    await supabase.auth.signOut()
+    window.location.reload()
+  })
+
+  checkAuth()
+</script>

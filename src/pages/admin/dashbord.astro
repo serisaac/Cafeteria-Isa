@@ -1,0 +1,442 @@
+---
+import Layout from "../Layout.astro"
+---
+
+<Layout title="Admin - Cafeter&iacute;a Isa">
+  <main>
+
+    <section class="admin-header">
+      <div class="header-inner">
+        <div>
+          <span class="admin-badge">Panel Admin</span>
+          <h1>Pedidos</h1>
+        </div>
+        <div class="header-actions">
+          <span id="order-count" class="stat-chip">0 pedidos</span>
+          <button id="btn-clear" class="btn-danger">Limpiar todo</button>
+          <a href="/menu" class="btn-back">&larr; Men&uacute;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Total recaudado</span>
+        <span class="stat-value" id="stat-total">$0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pendientes</span>
+        <span class="stat-value yellow" id="stat-pending">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">En preparaci&oacute;n</span>
+        <span class="stat-value blue" id="stat-prep">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Entregados</span>
+        <span class="stat-value green" id="stat-done">0</span>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section class="table-section">
+      <div id="empty-state" class="empty-state" style="display:none">
+        <p>No hay pedidos a&uacute;n.</p>
+        <a href="/menu" class="btn-back" style="margin-top:1rem">Ir al men&uacute;</a>
+      </div>
+      <div class="table-wrap">
+        <table id="orders-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Mesa / Dir</th>
+              <th>Pago</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --espresso:   #2c1a0e;
+    --mocha:      #6f4e37;
+    --latte:      #c9a27a;
+    --cream:      #f7f0e6;
+    --foam:       #fdfaf5;
+    --gold:       #e8a838;
+    --text:       #3a2518;
+    --text-light: #7a6352;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  main {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: var(--foam);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .admin-header {
+    background: linear-gradient(135deg, var(--espresso), var(--mocha));
+    padding: 2rem;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .admin-badge {
+    display: inline-block;
+    background: rgba(232,168,56,0.25);
+    border: 1px solid rgba(232,168,56,0.5);
+    color: #f5d48e;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 0.5rem;
+  }
+
+  .admin-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #fff;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .btn-back {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .btn-back:hover { background: rgba(255,255,255,0.25); }
+
+  .btn-danger {
+    background: rgba(220,53,69,0.2);
+    border: 1px solid rgba(220,53,69,0.5);
+    color: #ffaaaa;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-danger:hover { background: rgba(220,53,69,0.4); }
+
+  /* ── STATS ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 2px 10px rgba(44,26,14,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    font-weight: 700;
+  }
+
+  .stat-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--espresso);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .stat-value.yellow { color: #d4a017; }
+  .stat-value.blue   { color: #2980b9; }
+  .stat-value.green  { color: #27ae60; }
+
+  /* ── TABLE ── */
+  .table-section {
+    padding: 0 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(44,26,14,0.08);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.92rem;
+  }
+
+  thead {
+    background: var(--espresso);
+    color: #fff;
+  }
+
+  th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--cream);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fdf8f3; }
+
+  .order-num {
+    font-weight: 700;
+    color: var(--mocha);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .customer-name { font-weight: 700; color: var(--espresso); }
+
+  .payment-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .pay-efectivo     { background: #e8f5e9; color: #27ae60; }
+  .pay-tarjeta      { background: #e3f2fd; color: #1565c0; }
+  .pay-transferencia{ background: #f3e5f5; color: #7b1fa2; }
+
+  .items-list {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .total-cell {
+    font-weight: 700;
+    color: var(--espresso);
+    font-size: 1rem;
+  }
+
+  .date-cell {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  /* ── STATUS SELECT ── */
+  .status-select {
+    appearance: none;
+    border: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    font-family: 'Lato', sans-serif;
+    transition: opacity 0.2s;
+  }
+
+  .status-select:hover { opacity: 0.85; }
+
+  .status-pendiente    { background: #fff3cd; color: #856404; }
+  .status-preparacion  { background: #cfe2ff; color: #084298; }
+  .status-listo        { background: #d1ecf1; color: #0c5460; }
+  .status-entregado    { background: #d4edda; color: #155724; }
+
+  /* ── EMPTY ── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+  }
+</style>
+
+<script>
+  interface OrderItem { id: number; name: string; price: number; qty: number; }
+  interface Order {
+    id: string;
+    number: number;
+    customer: string;
+    address: string;
+    payment: string;
+    items: OrderItem[];
+    subtotal: number;
+    iva: number;
+    total: number;
+    date: string;
+    status: string;
+  }
+
+  function loadOrders(): Order[] {
+    return JSON.parse(localStorage.getItem('isa-orders') ?? '[]');
+  }
+
+  function saveOrders(orders: Order[]) {
+    localStorage.setItem('isa-orders', JSON.stringify(orders));
+  }
+
+  function formatDate(iso: string): string {
+    const d = new Date(iso);
+    return d.toLocaleDateString('es-MX', { day:'2-digit', month:'short' })
+      + ' ' + d.toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  function payClass(method: string): string {
+    if (method === 'efectivo')      return 'pay-efectivo';
+    if (method === 'tarjeta')       return 'pay-tarjeta';
+    if (method === 'transferencia') return 'pay-transferencia';
+    return '';
+  }
+
+  function statusClass(status: string): string {
+    if (status === 'pendiente')   return 'status-pendiente';
+    if (status === 'preparacion') return 'status-preparacion';
+    if (status === 'listo')       return 'status-listo';
+    if (status === 'entregado')   return 'status-entregado';
+    return 'status-pendiente';
+  }
+
+  function renderOrders() {
+    const orders = loadOrders();
+    const tbody  = document.getElementById('orders-body')  as HTMLElement;
+    const empty  = document.getElementById('empty-state')  as HTMLElement;
+    const tableW = document.querySelector('.table-wrap')   as HTMLElement;
+    const countEl= document.getElementById('order-count') as HTMLElement;
+
+    // stats
+    const totalRec = orders.reduce((s, o) => s + o.total, 0);
+    (document.getElementById('stat-total')   as HTMLElement).textContent = `$${totalRec.toFixed(2)}`;
+    (document.getElementById('stat-pending') as HTMLElement).textContent = String(orders.filter(o => o.status === 'pendiente').length);
+    (document.getElementById('stat-prep')    as HTMLElement).textContent = String(orders.filter(o => o.status === 'preparacion').length);
+    (document.getElementById('stat-done')    as HTMLElement).textContent = String(orders.filter(o => o.status === 'entregado').length);
+    countEl.textContent = `${orders.length} pedido${orders.length !== 1 ? 's' : ''}`;
+
+    if (orders.length === 0) {
+      empty.style.display  = 'block';
+      tableW.style.display = 'none';
+      return;
+    }
+
+    empty.style.display  = 'none';
+    tableW.style.display = 'block';
+
+    tbody.innerHTML = orders.map((o, idx) => `
+      <tr>
+        <td class="order-num">#${String(idx + 1).padStart(3, '0')}</td>
+        <td class="customer-name">${o.customer}</td>
+        <td>${o.address}</td>
+        <td>
+          <span class="payment-badge ${payClass(o.payment)}">${o.payment}</span>
+        </td>
+        <td class="items-list">
+          ${o.items.map(i => `${i.name} x${i.qty}`).join('<br/>')}
+        </td>
+        <td class="total-cell">$${o.total.toFixed(2)}</td>
+        <td class="date-cell">${formatDate(o.date)}</td>
+        <td>
+          <select class="status-select ${statusClass(o.status)}" data-id="${o.id}">
+            <option value="pendiente"   ${o.status === 'pendiente'   ? 'selected' : ''}>Pendiente</option>
+            <option value="preparacion" ${o.status === 'preparacion' ? 'selected' : ''}>En preparacion</option>
+            <option value="listo"       ${o.status === 'listo'       ? 'selected' : ''}>Listo</option>
+            <option value="entregado"   ${o.status === 'entregado'   ? 'selected' : ''}>Entregado</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+
+    // Cambiar estado
+    document.querySelectorAll<HTMLSelectElement>('.status-select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const orders = loadOrders();
+        const order  = orders.find(o => o.id === sel.dataset.id);
+        if (!order) return;
+        order.status = sel.value;
+        saveOrders(orders);
+        sel.className = `status-select ${statusClass(sel.value)}`;
+        // actualizar stats
+        (document.getElementById('stat-pending') as HTMLElement).textContent = String(orders.filter(o => o.status === 'pendiente').length);
+        (document.getElementById('stat-prep')    as HTMLElement).textContent = String(orders.filter(o => o.status === 'preparacion').length);
+        (document.getElementById('stat-done')    as HTMLElement).textContent = String(orders.filter(o => o.status === 'entregado').length);
+      });
+    });
+  }
+
+  // Limpiar todos los pedidos
+  document.getElementById('btn-clear')?.addEventListener('click', () => {
+    if (confirm('Eliminar todos los pedidos?')) {
+      localStorage.removeItem('isa-orders');
+      renderOrders();
+    }
+  });
+
+  renderOrders();
+</script>
