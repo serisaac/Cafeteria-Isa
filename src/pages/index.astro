@@ -1,541 +1,911 @@
 ---
 import Layout from "./Layout.astro"
+
+const LOGO    = "/img/machapaCoffe.png"
+const PRODUCTS = [
+  { img: "/img/Americano.webp",  name: "Café Americano", desc: "Clásico, intenso, perfecto.",    price: "$30", delay: "0s"    },
+  { img: "/img/Cappuccino.webp", name: "Cappuccino",     desc: "Espuma suave, sabor profundo.", price: "$40", delay: "0.1s", featured: true },
+  { img: "/img/Latte.webp",      name: "Latte",          desc: "Cremoso y reconfortante.",      price: "$45", delay: "0.2s"  },
+]
+const REVIEWS = [
+  { initial: "M", name: "María G.",   text: "El mejor café que he tomado en Mazatlán. El cappuccino es espectacular.", delay: "0s"    },
+  { initial: "C", name: "Carlos R.",  text: "El ambiente, el sabor, el servicio. Todo perfecto. Ya es mi lugar favorito.", delay: "0.15s" },
+  { initial: "S", name: "Sofía L.",   text: "El Irish Coffee es una experiencia única. No lo encontrarás igual en otro lugar.", delay: "0.3s"  },
+]
+const MARQUEE_ITEMS = ["Café de especialidad", "Baristas expertos", "Granos seleccionados", "Hecho con amor", "Mazatlán, Sinaloa"]
 ---
 
-<Layout title="Cafetería Isa 🦝">
+<Layout title="Cafeteria Isa | Cafe de Especialidad">
   <main>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-      <a href="/" class="nav-logo">
-        <img src="/img/machapaCoffe.png" alt="Logo" />
-        <span>Cafeter&iacute;a Isa</span>
+    <!-- ════════════ NAVBAR ════════════ -->
+    <nav class="navbar" id="navbar">
+      <a href="/" class="navbar__logo">
+        <img src={LOGO} alt="Logo Cafetería Isa" width="120" height="52" />
+        <span>Cafeter&iacute;a <em>Isa</em></span>
       </a>
-      <div class="nav-links">
-        <a href="/menu">Men&uacute;</a>
-        <div id="nav-auth">
-          <a href="/login"  class="btn-nav-ghost">Iniciar sesi&oacute;n</a>
-          <a href="/registro" class="btn-nav-solid">Registrarse</a>
+
+      <div class="navbar__links">
+        <a href="/menu" class="navbar__link">Men&uacute;</a>
+
+        <!-- Visible cuando NO hay sesión -->
+        <div id="nav-guest" class="navbar__auth">
+          <a href="/login"    class="navbar__link">Entrar</a>
+          <a href="/registro" class="btn btn--gold btn--sm">Comenzar</a>
         </div>
-        <div id="nav-user" style="display:none">
-          <a href="/perfil" class="btn-nav-ghost">Mi perfil</a>
-          <button id="btn-logout" class="btn-nav-solid">Salir</button>
+
+        <!-- Visible cuando SÍ hay sesión -->
+        <div id="nav-user" class="navbar__auth" hidden>
+          <a href="/perfil"   class="navbar__link">Mi perfil</a>
+          <button id="btn-logout" class="btn btn--gold btn--sm">Salir</button>
         </div>
       </div>
     </nav>
 
-    <!-- HERO -->
+
+    <!-- ════════════ HERO ════════════ -->
     <section class="hero">
-      <div class="hero-inner">
-        <span class="hero-tag">☕ Bienvenido</span>
-        <div class="hero-logo">
-          <img src="/img/machapaCoffe.png" alt="Logo Cafetería Isa" />
-        </div>
-        <h1>Cafetería Isa</h1>
-        <p>Café artesanal preparado con amor, <br/>una taza a la vez.</p>
-        <a href="/menu" class="btn">Ver menú →</a>
-      </div>
-      <div class="hero-overlay"></div>
-    </section>
+      <!-- Luces de fondo decorativas -->
+      <div class="hero__glow hero__glow--gold"   aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--orange" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--brown"  aria-hidden="true"></div>
 
-    <!-- SOBRE NOSOTROS -->
-    <section class="about">
-      <div class="about-inner">
-        <div class="section-badge">Nuestra historia</div>
-        <h2>Sobre nosotros</h2>
-        <p>
-          En Cafetería Isa ofrecemos café de especialidad,
-          postres artesanales y un ambiente acogedor para
-          disfrutar cada momento.
+      <!-- Texto -->
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">
+          <span class="hero__dot" aria-hidden="true"></span>
+          Caf&eacute; artesanal &bull; Mazatl&aacute;n
         </p>
+
+        <h1 class="hero__title reveal">
+          <span>El caf&eacute;</span>
+          <span>que te <em>despierta</em></span>
+          <span class="hero__title-muted">de verdad.</span>
+        </h1>
+
+        <p class="hero__subtitle reveal">
+          Cada taza, una historia. Granos seleccionados, preparados con obsesi&oacute;n por el detalle.
+        </p>
+
+        <div class="hero__actions reveal">
+          <a href="/menu"      class="btn btn--gold">Ver men&uacute; &rarr;</a>
+          <a href="/registro"  class="btn btn--outline">Crear cuenta</a>
+        </div>
+      </div>
+
+      <!-- Imagen con anillos animados -->
+      <div class="hero__visual reveal">
+        <div class="hero__image-wrap">
+          <img src={LOGO} alt="Cafetería Isa" class="hero__image" width="260" height="260" />
+          <div class="hero__ring hero__ring--1" aria-hidden="true"></div>
+          <div class="hero__ring hero__ring--2" aria-hidden="true"></div>
+          <div class="hero__ring hero__ring--3" aria-hidden="true"></div>
+        </div>
+        <div class="hero__badge" aria-label="100% Artesanal">
+          <span class="hero__badge-number">100%</span>
+          <span class="hero__badge-label">Artesanal</span>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span>scroll</span>
       </div>
     </section>
 
-    <!-- PRODUCTOS -->
+
+    <!-- ════════════ MARQUEE ════════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(item => (
+          <span>{item} &bull;</span>
+        ))}
+      </div>
+    </div>
+
+
+    <!-- ════════════ ABOUT ════════════ -->
+    <section class="about">
+      <div class="about__inner">
+        <div class="about__text">
+          <p class="section-label sr">Nuestra historia</p>
+          <h2 class="sr">No somos solo<br /><em>un caf&eacute; m&aacute;s.</em></h2>
+          <p class="about__body sr">
+            Cafeter&iacute;a Isa naci&oacute; de la pasi&oacute;n por el caf&eacute; de verdad.
+            Cada taza preparada con intenci&oacute;n, cada grano elegido con cuidado,
+            cada momento contigo, irrepetible.
+          </p>
+          <a href="/menu" class="btn btn--outline sr">Explorar men&uacute;</a>
+        </div>
+
+        <div class="about__stats sr">
+          <div class="stat">
+            <span class="stat__number" data-target="6">0</span>
+            <span class="stat__label">Bebidas</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number" data-target="100">0</span>
+            <span class="stat__label">% artesanal</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number" data-target="1">0</span>
+            <span class="stat__label">Lugar &uacute;nico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════ PRODUCTOS DESTACADOS ════════════ -->
     <section class="products">
-      <div class="section-badge">Lo mejor de casa</div>
-      <h2>Favoritos de la casa</h2>
+      <header class="products__header sr">
+        <p class="section-label">Lo mejor de la casa</p>
+        <h2>Nuestros <em>favoritos</em></h2>
+      </header>
 
-      <div class="grid">
-        <div class="card">
-          <div class="card-img-wrap">
-            <img src="/img/Cappuccino.webp" alt="Cappuccino" />
-            <div class="card-img-overlay"></div>
-          </div>
-          <div class="card-body">
-            <h3>Cappuccino</h3>
-            <p>Café con leche espumosa.</p>
-            <span class="card-price">$55</span>
-          </div>
+      <div class="products__grid">
+        {PRODUCTS.map(({ img, name, desc, price, delay, featured }) => (
+          <article
+            class={`product-card sr${featured ? " product-card--featured" : ""}`}
+            style={`--delay:${delay}`}
+          >
+            <div class="product-card__image-wrap">
+              <img src={img} alt={name} class="product-card__image" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">{name}</h3>
+              <p  class="product-card__desc">{desc}</p>
+              <span class="product-card__price">{price}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="products__cta sr">
+        <a href="/menu" class="btn btn--gold">Ver todos &rarr;</a>
+      </div>
+    </section>
+
+
+    <!-- ════════════ TESTIMONIOS ════════════ -->
+    <section class="reviews">
+      <p class="section-label sr">Lo que dicen</p>
+      <h2 class="sr">Clientes que <em>vuelven</em></h2>
+
+      <div class="reviews__grid">
+        {REVIEWS.map(({ initial, name, text, delay }) => (
+          <article class="review-card sr" style={`--delay:${delay}`}>
+            <div class="review-card__stars" aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__text">&ldquo;{text}&rdquo;</p>
+            <footer class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">{initial}</div>
+              <span>{name}</span>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </section>
+
+
+    <!-- ════════════ UBICACIÓN ════════════ -->
+    <section class="location">
+      <div class="location__inner">
+        <div class="location__info sr">
+          <p class="section-label">D&oacute;nde encontrarnos</p>
+          <h2>Ven a <em>visitarnos</em></h2>
+
+          <ul class="location__list">
+            <li class="location__item">
+              <span aria-hidden="true">&#128205;</span>
+              <div>
+                <strong>Direcci&oacute;n</strong>
+                <p>Mazatl&aacute;n, Sinaloa, M&eacute;xico</p>
+              </div>
+            </li>
+            <li class="location__item">
+              <span aria-hidden="true">&#128336;</span>
+              <div>
+                <strong>Horario</strong>
+                <p>Lun&ndash;Vie: 7am&ndash;9pm &bull; S&aacute;b&ndash;Dom: 8am&ndash;10pm</p>
+              </div>
+            </li>
+            <li class="location__item">
+              <span aria-hidden="true">&#128241;</span>
+              <div>
+                <strong>Pedidos en l&iacute;nea</strong>
+                <p>Disponibles todos los d&iacute;as</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="/menu" class="btn btn--gold">Ordenar ahora &rarr;</a>
         </div>
 
-        <div class="card card--featured">
-          <div class="card-img-wrap">
-            <img src="/img/Latte.webp" alt="Latte" />
-            <div class="card-img-overlay"></div>
-          </div>
-          <div class="card-body">
-            <h3>Latte</h3>
-            <p>Suave y cremoso.</p>
-            <span class="card-price">$58</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img-wrap">
-            <img src="/img/Americano.webp" alt="Americano" />
-            <div class="card-img-overlay"></div>
-          </div>
-          <div class="card-body">
-            <h3>Americano</h3>
-            <p>Clásico e intenso.</p>
-            <span class="card-price">$45</span>
-          </div>
+        <div class="location__map sr">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120000!2d-106.4111!3d23.2494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x869f5296c5dc9421%3A0x6e2c1de3498a5a6!2sMazatl%C3%A1n%2C%20Sinaloa!5e0!3m2!1ses!2smx!4v1"
+            title="Mapa Cafetería Isa"
+            width="100%" height="100%"
+            style="border:0" allowfullscreen loading="lazy"
+          ></iframe>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
+
+    <!-- ════════════ CTA FINAL ════════════ -->
     <section class="cta">
-      <div class="cta-inner">
-        <span class="cta-icon">🦝</span>
-        <h2>¿Listo para ordenar?</h2>
-        <p>Haz tu pedido ahora y disfruta de nuestros sabores únicos.</p>
-        <a href="/menu" class="btn btn--light">Ir al menú →</a>
+      <div class="cta__inner sr">
+        <p class="section-label">&iquest;Listo para ordenar?</p>
+        <h2>Tu pr&oacute;xima taza<br /><em>te espera.</em></h2>
+        <div class="cta__actions">
+          <a href="/menu"     class="btn btn--gold">Ver men&uacute; &rarr;</a>
+          <a href="/registro" class="btn btn--outline">Crear cuenta gratis</a>
+        </div>
       </div>
     </section>
+
+
+    <!-- ════════════ FOOTER ════════════ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src={LOGO} alt="Logo" width="90" height="38" />
+          <span>Cafeter&iacute;a <em>Isa</em></span>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="/menu">Men&uacute;</a>
+          <a href="/login">Entrar</a>
+          <a href="/registro">Registro</a>
+        </nav>
+        <p class="footer__copy">&copy; 2026 Cafeter&iacute;a Isa &mdash; Hecho con &#9829; en Mazatl&aacute;n.</p>
+      </div>
+    </footer>
 
   </main>
 </Layout>
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
 
+<style>
+  /* ══════════════════════════════════════
+     FUENTES
+  ══════════════════════════════════════ */
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+  /* ══════════════════════════════════════
+     TOKENS DE DISEÑO
+  ══════════════════════════════════════ */
   :root {
-    --espresso:   #2c1a0e;
-    --mocha:      #6f4e37;
-    --latte:      #c9a27a;
-    --cream:      #f7f0e6;
-    --foam:       #fdfaf5;
-    --gold:       #e8a838;
-    --text:       #3a2518;
-    --text-light: #7a6352;
+    --color-black:  #0a0a0a;
+    --color-dark:   #111111;
+    --color-card:   #181818;
+    --color-border: #2a2a2a;
+    --color-gold:   #c9a84c;
+    --color-gold-light: #e8c97a;
+    --color-text:   #e8e0d5;
+    --color-muted:  #777777;
+
+    --font-display: 'Fraunces', serif;
+    --font-body:    'DM Sans', sans-serif;
+
+    --radius-card:  20px;
+    --radius-pill:  100px;
+
+    --section-padding: 8rem 2.5rem;
+    --max-width: 1100px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ══════════════════════════════════════
+     RESET Y BASE
+  ══════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* ── NAVBAR ── */
+  body {
+    font-family: var(--font-body);
+    background: var(--color-black);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  em { font-style: italic; color: var(--color-gold); }
+
+  /* ══════════════════════════════════════
+     BOTONES (reutilizables)
+  ══════════════════════════════════════ */
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn--gold {
+    background: var(--color-gold);
+    color: var(--color-black);
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+  }
+  .btn--gold:hover {
+    background: var(--color-gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.5);
+  }
+
+  .btn--outline {
+    background: transparent;
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+  }
+  .btn--outline:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+  .btn--sm { padding: 0.5rem 1.3rem; font-size: 0.88rem; }
+
+  /* ══════════════════════════════════════
+     ETIQUETA DE SECCIÓN
+  ══════════════════════════════════════ */
+  .section-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.8rem;
+  }
+
+  /* ══════════════════════════════════════
+     NAVBAR
+  ══════════════════════════════════════ */
   .navbar {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    inset-block-start: 0;
+    inset-inline: 0;
     z-index: 100;
-    background: rgba(44,26,14,0.92);
-    backdrop-filter: blur(10px);
-    padding: 0.6rem 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(201,162,122,0.2);
+    padding: 1rem 2.5rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
   }
 
-  .nav-logo {
+  .navbar.is-scrolled {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navbar__logo {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.7rem;
     text-decoration: none;
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
   }
 
-  .nav-logo img {
-    width: 100px;
-    height: 40px;
+  .navbar__logo img {
+    width: 120px;
+    height: 52px;
     object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.4));
   }
 
-  .nav-links {
+  .navbar__links {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
-  .nav-links > a {
-    color: rgba(255,255,255,0.75);
+  .navbar__link {
+    color: var(--color-muted);
     text-decoration: none;
     font-size: 0.9rem;
     transition: color 0.2s;
   }
+  .navbar__link:hover { color: var(--color-text); }
 
-  .nav-links > a:hover { color: var(--gold); }
+  .navbar__auth { display: flex; align-items: center; gap: 0.8rem; }
 
-  .btn-nav-ghost {
-    color: rgba(255,255,255,0.85) !important;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 0.4rem 1rem;
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: border-color 0.2s, color 0.2s;
+  /* ══════════════════════════════════════
+     HERO
+  ══════════════════════════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 7rem 2.5rem 4rem;
+    overflow: hidden;
   }
 
-  .btn-nav-ghost:hover { border-color: var(--gold); color: var(--gold) !important; }
-
-  .btn-nav-solid {
-    background: var(--gold);
-    color: var(--espresso) !important;
-    border: none;
-    padding: 0.4rem 1.1rem;
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'Lato', sans-serif;
-    transition: background 0.2s;
+  /* Luces de fondo */
+  .hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    pointer-events: none;
   }
+  .hero__glow--gold   { width: 600px; height: 600px; background: var(--color-gold);  top: -200px; right: -100px; animation: anim-glow 8s  ease-in-out infinite; }
+  .hero__glow--orange { width: 400px; height: 400px; background: #d4622a;             bottom: -100px; left: 100px; animation: anim-glow 10s ease-in-out infinite reverse; }
+  .hero__glow--brown  { width: 300px; height: 300px; background: #8b4513;             top: 40%; left: 40%;        animation: anim-glow 12s ease-in-out infinite 2s; }
 
-  .btn-nav-solid:hover { background: #f5bc4a; }
+  .hero__content { position: relative; z-index: 1; max-width: 580px; }
 
-  #nav-auth, #nav-user {
+  .hero__eyebrow {
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-gold);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
   }
 
-  main {
-    font-family: 'Lato', sans-serif;
-    color: var(--text);
-    background: var(--foam);
+  .hero__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    flex-shrink: 0;
+    animation: anim-pulse 2s ease-in-out infinite;
   }
 
-  /* ── HERO ── */
-  .hero {
-    position: relative;
-    min-height: 92vh;
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-      linear-gradient(160deg, #2c1a0e 0%, #6f4e37 50%, #3e2723 100%);
-    text-align: center;
-    overflow: hidden;
-    padding-top: 64px;
+    flex-direction: column;
+    gap: 0.1em;
   }
+  .hero__title-muted { color: var(--color-muted); }
 
-  /* Patrón decorativo de fondo */
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 20% 50%, rgba(232,168,56,0.12) 0%, transparent 50%),
-                      radial-gradient(circle at 80% 20%, rgba(201,162,122,0.10) 0%, transparent 40%);
-    pointer-events: none;
-  }
-
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 110%, rgba(232,168,56,0.15) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 680px;
-    padding: 2rem;
-    animation: fadeUp 0.9s ease both;
-  }
-
-  .hero-tag {
-    display: inline-block;
-    background: rgba(232,168,56,0.2);
-    border: 1px solid rgba(232,168,56,0.45);
-    color: #f5d48e;
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 0.35rem 1rem;
-    border-radius: 100px;
-    margin-bottom: 1.4rem;
-  }
-
-  .hero-logo {
-    margin-bottom: 0.5rem;
-  }
-
-  .hero-logo img {
-    width: 200;
-    height: 180px;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45));
-    animation: floatRaccoon 3.5s ease-in-out infinite;
-  }
-
-  @keyframes floatRaccoon {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-10px); }
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.35);
-  }
-
-  .hero p {
-    font-size: 1.15rem;
-    color: rgba(255,255,255,0.82);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 2rem;
-  }
-
-  /* ── BUTTON ── */
-  .btn {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--espresso);
-    padding: 0.8rem 2rem;
-    border-radius: 100px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.04em;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    box-shadow: 0 4px 20px rgba(232,168,56,0.4);
-  }
-
-  .btn:hover {
-    transform: translateY(-2px);
-    background: #f5bc4a;
-    box-shadow: 0 8px 28px rgba(232,168,56,0.5);
-  }
-
-  .btn--light {
-    background: #fff;
-    color: var(--espresso);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  }
-
-  .btn--light:hover {
-    background: var(--cream);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
-  }
-
-  /* ── BADGE ── */
-  .section-badge {
-    display: inline-block;
-    background: var(--cream);
-    border: 1px solid var(--latte);
-    color: var(--mocha);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.9rem;
-    border-radius: 100px;
-    margin-bottom: 1rem;
-    font-weight: 700;
-  }
-
-  /* ── ABOUT ── */
-  .about {
-    background: #fff;
-    padding: 5rem 2rem;
-    text-align: center;
-  }
-
-  .about-inner {
-    max-width: 620px;
-    margin: 0 auto;
-  }
-
-  .about h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: var(--espresso);
-    margin-bottom: 1rem;
-  }
-
-  .about p {
-    color: var(--text-light);
+  .hero__subtitle {
     font-size: 1.05rem;
-    line-height: 1.8;
     font-weight: 300;
-  }
-
-  /* ── PRODUCTS ── */
-  .products {
-    padding: 5rem 2rem;
-    text-align: center;
-    background: var(--cream);
-  }
-
-  .products h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: var(--espresso);
+    color: var(--color-muted);
+    line-height: 1.7;
+    max-width: 420px;
     margin-bottom: 2.5rem;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.8rem;
-    max-width: 1100px;
-    margin: 0 auto;
+  .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* Imagen del hero */
+  .hero__visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  /* ── CARD ── */
-  .card {
-    background: #fff;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(44,26,14,0.08);
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: left;
+  .hero__image-wrap {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(44,26,14,0.15);
+  .hero__image {
+    position: relative;
+    z-index: 2;
+    width: 260px;
+    height: 260px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.3));
+    animation: anim-float 4s ease-in-out infinite;
   }
 
-  .card--featured {
-    border: 2px solid var(--gold);
-    transform: scale(1.03);
+  .hero__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.2);
   }
+  .hero__ring--1 { width: 300px; height: 300px; animation: anim-spin 20s linear infinite; }
+  .hero__ring--2 { width: 360px; height: 360px; animation: anim-spin 30s linear infinite reverse; border-style: dashed; }
+  .hero__ring--3 { width: 420px; height: 420px; animation: anim-spin 40s linear infinite; opacity: 0.5; }
 
-  .card--featured:hover {
-    transform: scale(1.03) translateY(-6px);
+  .hero__badge {
+    position: absolute;
+    bottom: -10px;
+    right: -20px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    color: var(--color-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    animation: anim-badge-pulse 3s ease-in-out infinite;
   }
+  .hero__badge-number { font-size: 1.4rem; font-weight: 900; line-height: 1; }
+  .hero__badge-label  { font-size: 0.55rem; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; }
 
-  .card-img-wrap {
+  .hero__scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .hero__scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--color-muted);
     position: relative;
     overflow: hidden;
   }
-
-  .card-img-wrap img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .card:hover .card-img-wrap img {
-    transform: scale(1.06);
-  }
-
-  .card-img-overlay {
+  .hero__scroll-line::after {
+    content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(44,26,14,0.25) 0%, transparent 60%);
+    inset-block: 0;
+    left: -100%;
+    width: 100%;
+    background: var(--color-gold);
+    animation: anim-scroll-line 2s ease-in-out infinite;
   }
 
-  .card-body {
-    padding: 1.2rem 1.4rem 1.4rem;
-  }
-
-  .card-body h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    color: var(--espresso);
-    margin-bottom: 0.4rem;
-  }
-
-  .card-body p {
-    color: var(--text-light);
-    font-size: 0.92rem;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-
-  .card-price {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: 0.88rem;
+  /* ══════════════════════════════════════
+     MARQUEE
+  ══════════════════════════════════════ */
+  .marquee { overflow: hidden; background: var(--color-gold); padding: 0.9rem 0; }
+  .marquee__track {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    color: var(--color-black);
     font-weight: 700;
-    color: var(--mocha);
-    background: var(--cream);
-    border: 1px solid var(--latte);
-    padding: 0.25rem 0.8rem;
-    border-radius: 100px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: anim-marquee 25s linear infinite;
   }
 
-  /* ── CTA ── */
-  .cta {
-    background: linear-gradient(135deg, var(--espresso) 0%, var(--mocha) 100%);
-    padding: 6rem 2rem;
+  /* ══════════════════════════════════════
+     ABOUT
+  ══════════════════════════════════════ */
+  .about { padding: var(--section-padding); background: var(--color-dark); }
+  .about__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about h2,
+  .products__header h2,
+  .reviews h2,
+  .location__info h2,
+  .cta__inner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+  }
+
+  .about__body { color: var(--color-muted); line-height: 1.8; font-weight: 300; font-size: 1.05rem; margin-bottom: 2rem; }
+
+  .about__stats {
+    display: grid;
+    gap: 2rem;
+    border-left: 1px solid var(--color-border);
+    padding-left: 4rem;
+  }
+
+  .stat__number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-gold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat__label {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════
+     PRODUCTOS
+  ══════════════════════════════════════ */
+  .products { padding: var(--section-padding); max-width: 1200px; margin: 0 auto; }
+  .products__header { margin-bottom: 3rem; }
+  .products__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 1.2rem;
+    align-items: end;
+  }
+  .products__cta { margin-top: 3rem; text-align: center; }
+
+  .product-card {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    transition-delay: var(--delay, 0s);
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--color-gold); }
+  .product-card--featured .product-card__image { height: 280px; }
+
+  .product-card__image-wrap { overflow: hidden; }
+  .product-card__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-card__image { transform: scale(1.05); }
+
+  .product-card__body { padding: 1.4rem; }
+  .product-card__name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--color-text); }
+  .product-card__desc { color: var(--color-muted); font-size: 0.88rem; font-weight: 300; margin-bottom: 0.8rem; }
+  .product-card__price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--color-gold); }
+
+  /* ══════════════════════════════════════
+     TESTIMONIOS
+  ══════════════════════════════════════ */
+  .reviews {
+    padding: var(--section-padding);
+    background: var(--color-dark);
     text-align: center;
     position: relative;
     overflow: hidden;
   }
+  .reviews::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
 
+  .reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+  }
+
+  .review-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    text-align: left;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover { border-color: var(--color-gold); transform: translateY(-4px); }
+  .review-card__stars { color: var(--color-gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .review-card__text  { color: var(--color-muted); font-size: 0.95rem; line-height: 1.7; font-weight: 300; font-style: italic; margin-bottom: 1.5rem; }
+  .review-card__author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.9rem;
+  }
+  .review-card__author span { font-size: 0.88rem; font-weight: 500; }
+
+  /* ══════════════════════════════════════
+     UBICACIÓN
+  ══════════════════════════════════════ */
+  .location { padding: var(--section-padding); }
+  .location__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .location__list { list-style: none; margin: 2rem 0; display: flex; flex-direction: column; gap: 1.5rem; }
+  .location__item { display: flex; align-items: flex-start; gap: 1rem; }
+  .location__item > span { font-size: 1.4rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .location__item strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gold); margin-bottom: 0.3rem; font-weight: 700; }
+  .location__item p { color: var(--color-muted); font-size: 0.92rem; line-height: 1.6; font-weight: 300; }
+
+  .location__map {
+    height: 380px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    filter: grayscale(0.3) contrast(1.1);
+  }
+
+  /* ══════════════════════════════════════
+     CTA FINAL
+  ══════════════════════════════════════ */
+  .cta {
+    padding: var(--section-padding);
+    text-align: center;
+    background: var(--color-dark);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+  }
   .cta::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% 100%, rgba(232,168,56,0.18) 0%, transparent 65%);
+    background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+    pointer-events: none;
   }
+  .cta__inner { position: relative; z-index: 1; }
+  .cta__inner h2 { margin-bottom: 2rem; }
+  .cta__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-  .cta-inner {
-    position: relative;
-    z-index: 1;
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  .footer { background: var(--color-black); border-top: 1px solid var(--color-border); padding: 2.5rem; }
+  .footer__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
+  .footer__brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+  .footer__brand img { width: 90px; height: 38px; object-fit: contain; }
+  .footer__nav { display: flex; gap: 1.5rem; }
+  .footer__nav a { color: var(--color-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer__nav a:hover { color: var(--color-gold); }
+  .footer__copy { color: var(--color-muted); font-size: 0.8rem; }
 
-  .cta-icon {
-    font-size: 2.5rem;
-    display: block;
-    margin-bottom: 1rem;
+  /* ══════════════════════════════════════
+     ANIMACIONES DE ENTRADA
+  ══════════════════════════════════════ */
+  /* Hero — anima al cargar */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: anim-reveal-up 0.8s ease forwards;
   }
+  .reveal:nth-child(1) { animation-delay: 0.1s; }
+  .reveal:nth-child(2) { animation-delay: 0.3s; }
+  .reveal:nth-child(3) { animation-delay: 0.5s; }
+  .reveal:nth-child(4) { animation-delay: 0.7s; }
 
-  .cta h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
-    color: #fff;
-    margin-bottom: 0.8rem;
+  /* Scroll — anima al entrar en viewport */
+  .sr {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--delay, 0s);
   }
+  .sr.is-visible { opacity: 1; transform: translateY(0); }
 
-  .cta p {
-    color: rgba(255,255,255,0.7);
-    font-size: 1rem;
-    font-weight: 300;
-    margin-bottom: 2rem;
-  }
+  /* ══════════════════════════════════════
+     KEYFRAMES
+  ══════════════════════════════════════ */
+  @keyframes anim-reveal-up { to { opacity: 1; transform: translateY(0); } }
+  @keyframes anim-float     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  @keyframes anim-glow      { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -20px) scale(1.1); } }
+  @keyframes anim-spin      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes anim-pulse     { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+  @keyframes anim-badge-pulse { 0%, 100% { box-shadow: 0 0 30px rgba(201, 168, 76, 0.4); } 50% { box-shadow: 0 0 50px rgba(201, 168, 76, 0.7); } }
+  @keyframes anim-marquee   { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes anim-scroll-line { 0% { left: -100%; } 100% { left: 100%; } }
 
-  /* ── ANIMATION ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media (max-width: 768px) {
+    :root { --section-padding: 5rem 1.5rem; }
+
+    .navbar { padding: 1rem 1.2rem; }
+    .navbar__link { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 6rem 1.5rem 4rem;
+      text-align: center;
+    }
+    .hero__visual { order: -1; }
+    .hero__image-wrap { width: 220px; height: 220px; }
+    .hero__image { width: 180px; height: 180px; }
+    .hero__ring--1 { width: 200px; height: 200px; }
+    .hero__ring--2 { width: 240px; height: 240px; }
+    .hero__ring--3 { width: 280px; height: 280px; }
+    .hero__badge { width: 70px; height: 70px; bottom: -5px; right: 10px; }
+    .hero__badge-number { font-size: 1.1rem; }
+    .hero__actions { justify-content: center; }
+    .hero__subtitle { margin: 0 auto 2rem; }
+    .hero__scroll-hint { display: none; }
+
+    .about__inner,
+    .location__inner { grid-template-columns: 1fr; gap: 3rem; }
+
+    .about__stats { border-left: none; padding-left: 0; grid-template-columns: repeat(3, 1fr); }
+
+    .products__grid { grid-template-columns: 1fr 1fr; }
+    .product-card--featured { grid-column: span 2; }
+
+    .reviews__grid { grid-template-columns: 1fr; }
+
+    .location__map { height: 250px; }
+
+    .footer__inner { flex-direction: column; text-align: center; }
   }
 </style>
 
+
 <script>
   import { createClient } from '@supabase/supabase-js'
+
+  // ── Cliente Supabase ──────────────────────────────────────────
   const supabase = createClient(
     import.meta.env.PUBLIC_SUPABASE_URL,
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   )
 
-  // Mostrar botones según si hay sesión activa
-  async function checkAuth() {
+  // ── Navbar: efecto al hacer scroll ───────────────────────────
+  const navbar = document.getElementById('navbar') as HTMLElement
+  const onScroll = () => navbar.classList.toggle('is-scrolled', window.scrollY > 50)
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  // ── Navbar: mostrar botones según sesión ─────────────────────
+  async function updateNavAuth(): Promise<void> {
     const { data: { user } } = await supabase.auth.getUser()
-    const navAuth = document.getElementById('nav-auth') as HTMLElement
-    const navUser = document.getElementById('nav-user') as HTMLElement
+    const guestNav = document.getElementById('nav-guest') as HTMLElement
+    const userNav  = document.getElementById('nav-user')  as HTMLElement
 
     if (user) {
-      navAuth.style.display = 'none'
-      navUser.style.display = 'flex'
+      guestNav.hidden = true
+      userNav.hidden  = false
     } else {
-      navAuth.style.display = 'flex'
-      navUser.style.display = 'none'
+      guestNav.hidden = false
+      userNav.hidden  = true
     }
   }
 
@@ -544,5 +914,46 @@ import Layout from "./Layout.astro"
     window.location.reload()
   })
 
-  checkAuth()
+  // ── Scroll reveal ─────────────────────────────────────────────
+  const revealObserver = new IntersectionObserver(
+    (entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) {
+        target.classList.add('is-visible')
+        revealObserver.unobserve(target)
+      }
+    }),
+    { threshold: 0.15 }
+  )
+  document.querySelectorAll('.sr').forEach(el => revealObserver.observe(el))
+
+  // ── Contadores animados ───────────────────────────────────────
+  function animateCounter(el: HTMLElement): void {
+    const target   = parseInt(el.dataset.target ?? '0', 10)
+    const duration = 1500
+    const startTime = performance.now()
+
+    const tick = (now: number): void => {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const eased    = 1 - Math.pow(1 - progress, 3)       // ease-out cubic
+      el.textContent = Math.floor(eased * target).toString()
+      if (progress < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }
+
+  const statsObserver = new IntersectionObserver(
+    (entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) {
+        target.querySelectorAll<HTMLElement>('.stat__number').forEach(animateCounter)
+        statsObserver.unobserve(target)
+      }
+    }),
+    { threshold: 0.5 }
+  )
+
+  const statsSection = document.querySelector('.about__stats')
+  if (statsSection) statsObserver.observe(statsSection)
+
+  // ── Init ──────────────────────────────────────────────────────
+  updateNavAuth()
 </script>
