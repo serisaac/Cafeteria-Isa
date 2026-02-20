@@ -419,12 +419,22 @@ const MARQUEE_ITEMS = ["Café de especialidad", "Baristas expertos", "Granos sel
   .hero {
     position: relative;
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 2rem;
     padding: 7rem 2.5rem 4rem;
     overflow: hidden;
+    text-align: center;
+  }
+
+  @media (min-width: 769px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+    }
   }
 
   /* Luces de fondo */
