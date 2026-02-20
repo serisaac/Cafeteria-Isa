@@ -841,62 +841,57 @@ const MARQUEE_ITEMS = ["Café de especialidad", "Baristas expertos", "Granos sel
      RESPONSIVE
   ══════════════════════════════════════ */
   @media (max-width: 768px) {
-    :root { --section-padding: 5rem 1.5rem; }
+    :root { --section-padding: 4rem 1.2rem; }
 
-    /* ── Navbar ── */
-    .navbar { padding: 0.8rem 1.2rem; }
+    .navbar { padding: 0.8rem 1rem; }
     .navbar__link { display: none; }
-    .navbar__logo img { width: 80px; height: 36px; }
-    .btn--sm { padding: 0.4rem 0.9rem; font-size: 0.8rem; }
+    .navbar__logo img { width: 70px; height: 30px; }
+    .btn--sm { padding: 0.35rem 0.8rem; font-size: 0.78rem; }
 
-    /* ── Hero: una columna centrada ── */
     .hero {
-      grid-template-columns: 1fr;
-      padding: 5.5rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      gap: 0;
+      padding: 5rem 1.2rem 3rem;
+      gap: 2rem;
+      min-height: auto;
     }
 
-    /* Imagen arriba del texto */
-    .hero__visual { order: -1; margin-bottom: 2rem; }
+    .hero__visual {
+      order: -1;
+      display: flex;
+      justify-content: center;
+    }
 
-    /* Mapache más grande y visible */
-    .hero__image-wrap { width: 260px; height: 260px; margin: 0 auto; }
-    .hero__image      { width: 220px; height: 220px; }
-    .hero__ring--1    { width: 240px; height: 240px; }
-    .hero__ring--2    { width: 290px; height: 290px; }
-    .hero__ring--3    { width: 340px; height: 340px; }
+    .hero__image-wrap { width: 200px; height: 200px; }
+    .hero__image      { width: 170px; height: 170px; }
+    .hero__ring--1    { width: 185px; height: 185px; }
+    .hero__ring--2    { width: 220px; height: 220px; }
+    .hero__ring--3    { width: 255px; height: 255px; }
+    .hero__badge      { width: 68px; height: 68px; right: 0; bottom: -6px; }
+    .hero__badge-number { font-size: 1.1rem; }
 
-    /* Badge reposicionado */
-    .hero__badge        { width: 76px; height: 76px; bottom: -8px; right: 0; }
-    .hero__badge-number { font-size: 1.2rem; }
-
-    /* Texto del hero */
-    .hero__eyebrow  { justify-content: center; }
-    .hero__title    { font-size: clamp(2.8rem, 10vw, 4rem); }
-    .hero__subtitle { margin: 0 auto 2rem; font-size: 1rem; }
-    .hero__actions  { justify-content: center; }
+    .hero__content { max-width: 100%; }
+    .hero__eyebrow { justify-content: center; font-size: 0.72rem; }
+    .hero__title   { font-size: 2.6rem; }
+    .hero__subtitle { font-size: 0.95rem; max-width: 100%; margin: 0 auto 1.5rem; }
+    .hero__actions  { justify-content: center; gap: 0.8rem; }
     .hero__scroll-hint { display: none; }
 
-    /* ── About ── */
-    .about__inner   { grid-template-columns: 1fr; gap: 3rem; }
-    .about__stats   { border-left: none; padding-left: 0; grid-template-columns: repeat(3, 1fr); }
-    .stat__number   { font-size: 2.5rem; }
+    .about__inner   { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about__stats   { border-left: none; padding-left: 0; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .stat__number   { font-size: 2.2rem; }
 
-    /* ── Productos ── */
     .products__grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .product-card--featured { grid-column: span 2; }
-    .product-card--featured .product-card__image { height: 200px; }
 
-    /* ── Reseñas ── */
-    .reviews__grid { grid-template-columns: 1fr; }
+    .reviews__grid  { grid-template-columns: 1fr; }
 
-    /* ── Ubicación ── */
-    .location__inner { grid-template-columns: 1fr; gap: 3rem; }
-    .location__map   { height: 250px; }
+    .location__inner { grid-template-columns: 1fr; gap: 2rem; }
+    .location__map   { height: 220px; }
 
-    /* ── Footer ── */
-    .footer__inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .footer__inner { flex-direction: column; align-items: center; text-align: center; gap: 1.2rem; }
     .footer__nav   { justify-content: center; }
   }
 </style>
