@@ -49,8 +49,8 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        {["Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado",
-          "Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado"].map(s => (
+        {["Cafe Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado",
+          "Cafe Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado"].map(s => (
           <span>{s} &bull;</span>
         ))}
       </div>
