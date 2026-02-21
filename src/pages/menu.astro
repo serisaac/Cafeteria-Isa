@@ -10,13 +10,13 @@ const supabase = createClient(
 const { data: products } = await supabase.from('productos').select('*').order('id')
 ---
 
-<Layout title="Menu - Cafeteria Isa">
+<Layout title="Menu - Cafetería Isa">
   <main>
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
       <a href="/" class="navbar__logo">
-        <img src="/img/machapaCoffe.png" alt="Cafeter�a Isa" width="100" height="42" />
+        <img src="/img/machapaCoffe.png" alt="Cafetería Isa" width="100" height="42" />
         <span>Cafeter&iacute;a <em>Isa</em></span>
       </a>
       <div class="navbar__links">
@@ -49,8 +49,8 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        {["Cafe Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado",
-          "Cafe Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado"].map(s => (
+        {["Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado",
+          "Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado"].map(s => (
           <span>{s} &bull;</span>
         ))}
       </div>
@@ -105,7 +105,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
       </aside>
     </div>
 
-    <!-- Pill flotante m�vil -->
+    <!-- Pill flotante móvil -->
     <button class="cart-pill" id="cart-pill" hidden>
       &#128722; Ver pedido &nbsp;<span class="cart-pill__n" id="cart-pill-count">0</span>
     </button>
@@ -119,14 +119,14 @@ const { data: products } = await supabase.from('productos').select('*').order('i
 
         <div class="field">
           <label for="input-name">Tu nombre</label>
-          <input id="input-name" type="text" placeholder="�C�mo te llamamos?" autocomplete="given-name" />
+          <input id="input-name" type="text" placeholder="¿Cómo te llamamos?" autocomplete="given-name" />
         </div>
         <div class="field">
-          <label for="input-table">Mesa o direcci�n</label>
+          <label for="input-table">Mesa o dirección</label>
           <input id="input-table" type="text" placeholder="Mesa 4 / Calle Libertad..." />
         </div>
         <div class="field">
-          <label>M�todo de pago</label>
+          <label>Método de pago</label>
           <div class="pay-grid">
             <label class="pay-opt"><input type="radio" name="payment" value="efectivo" checked /><span>&#128176;</span>Efectivo</label>
             <label class="pay-opt"><input type="radio" name="payment" value="tarjeta" /><span>&#128179;</span>Tarjeta</label>
@@ -139,7 +139,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
       </div>
     </div>
 
-    <!-- MODAL EXITO -->
+    <!-- MODAL ÉXITO -->
     <div id="modal-success" class="modal-bg" hidden role="dialog" aria-modal="true">
       <div class="modal modal--ok">
         <div class="ok-icon">&#10003;</div>
@@ -155,6 +155,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap');
 
+  /* ════ TOKENS ════ */
   :root {
     --bg:     #0a0a0a;
     --dark:   #111111;
@@ -166,6 +167,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     --text:   #e8e0d5;
     --muted:  #6b6259;
     --accent: #d4622a;
+
     --ff-d: 'Fraunces', serif;
     --ff-b: 'DM Sans', sans-serif;
     --r:    14px;
@@ -176,14 +178,17 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   body { font-family: var(--ff-b); background: var(--bg); color: var(--text); overflow-x: hidden; }
   em   { font-style: italic; color: var(--gold); }
 
+  /* Botones */
   .btn { display: inline-block; cursor: pointer; border: none; font-family: var(--ff-b); font-weight: 600; text-decoration: none; border-radius: var(--pill); transition: background .2s, transform .2s; }
   .btn--gold { background: var(--gold); color: #0a0a0a; padding: .65rem 1.5rem; }
   .btn--gold:hover { background: var(--goldlt); transform: translateY(-1px); }
   .btn--sm { padding: .38rem .95rem; font-size: .8rem; }
 
+  /* Eyebrow */
   .eyebrow { display: flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
   .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: aPulse 2s ease-in-out infinite; }
 
+  /* ════ NAVBAR ════ */
   .navbar {
     position: sticky; top: 0; z-index: 200;
     display: flex; align-items: center; justify-content: space-between;
@@ -199,6 +204,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   .navbar__link  { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
   .navbar__link:hover { color: var(--text); }
 
+  /* ════ HERO ════ */
   .hero {
     position: relative; overflow: hidden;
     min-height: 56vh;
@@ -209,46 +215,113 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   .hero__glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .1; pointer-events: none; }
   .hero__glow--1 { width: 580px; height: 580px; background: var(--gold); top: -220px; right: -80px; animation: aGlow 9s ease-in-out infinite; }
   .hero__glow--2 { width: 380px; height: 380px; background: var(--accent); bottom: -120px; left: 5%; animation: aGlow 11s ease-in-out infinite reverse; }
+
   .hero__body { position: relative; z-index: 1; max-width: 680px; }
   .hero__body .eyebrow { margin-bottom: 1.4rem; }
-  .hero__title { font-family: var(--ff-d); font-size: clamp(3.2rem, 7vw, 6rem); font-weight: 900; line-height: .95; letter-spacing: -.03em; color: var(--text); margin-bottom: 1.2rem; display: flex; flex-direction: column; }
+  .hero__title {
+    font-family: var(--ff-d);
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 900; line-height: .95;
+    letter-spacing: -.03em; color: var(--text);
+    margin-bottom: 1.2rem;
+    display: flex; flex-direction: column;
+  }
   .hero__sub { font-size: 1rem; font-weight: 300; color: var(--muted); max-width: 400px; }
+
   .hero__scroll { position: absolute; bottom: 2rem; right: 2.5rem; display: flex; align-items: center; gap: .7rem; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
   .hero__scroll-line { width: 36px; height: 1px; background: var(--muted); position: relative; overflow: hidden; }
   .hero__scroll-line::after { content: ''; position: absolute; inset-block: 0; left: -100%; width: 100%; background: var(--gold); animation: aScroll 2s ease-in-out infinite; }
 
+  /* ════ MARQUEE ════ */
   .marquee { overflow: hidden; background: var(--gold); padding: .72rem 0; }
   .marquee__track { display: flex; gap: 2.5rem; white-space: nowrap; color: #0a0a0a; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; animation: aMarquee 22s linear infinite; }
 
-  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; max-width: 1280px; margin: 0 auto; padding: 3rem 2rem; align-items: start; }
+  /* ════ LAYOUT ════ */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    align-items: start;
+  }
 
+  /* ════ CARDS ════ */
   .products__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
 
-  .card { background: var(--card); border: 1px solid var(--brd); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s cubic-bezier(.4,0,.2,1), border-color .3s; animation: aCard .55s ease both; animation-delay: calc(var(--i) * .07s); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--brd);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .3s cubic-bezier(.4,0,.2,1), border-color .3s;
+    animation: aCard .55s ease both;
+    animation-delay: calc(var(--i) * .07s);
+  }
   .card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.5); }
+
   .card__img-wrap { position: relative; height: 200px; overflow: hidden; }
   .card__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
   .card:hover .card__img { transform: scale(1.07); }
-  .card__glow { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.85) 0%, rgba(10,10,10,.1) 55%, transparent 100%); }
-  .card__num { position: absolute; top: .9rem; left: 1rem; font-family: var(--ff-d); font-size: .78rem; font-weight: 700; color: rgba(255,255,255,.45); letter-spacing: .06em; }
+
+  /* Degradado inferior en la imagen */
+  .card__glow {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,.85) 0%, rgba(10,10,10,.1) 55%, transparent 100%);
+  }
+
+  .card__num {
+    position: absolute; top: .9rem; left: 1rem;
+    font-family: var(--ff-d); font-size: .78rem; font-weight: 700;
+    color: rgba(255,255,255,.45); letter-spacing: .06em;
+  }
+
+  /* El precio flota sobre la imagen en la parte inferior */
   .card__body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+
   .card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
-  .card__name { font-family: var(--ff-d); font-size: 1.35rem; font-weight: 700; color: var(--text); line-height: 1.1; flex: 1; }
-  .card__price { font-family: var(--ff-d); font-size: 1.3rem; font-weight: 900; color: var(--gold); white-space: nowrap; text-shadow: 0 0 20px rgba(201,168,76,.3); }
+  .card__name {
+    font-family: var(--ff-d); font-size: 1.35rem; font-weight: 700;
+    color: var(--text); line-height: 1.1; flex: 1;
+  }
+  .card__price {
+    font-family: var(--ff-d); font-size: 1.3rem; font-weight: 900;
+    color: var(--gold); white-space: nowrap;
+    text-shadow: 0 0 20px rgba(201,168,76,.3);
+  }
   .card__desc { font-size: .83rem; font-weight: 300; color: var(--muted); line-height: 1.5; flex: 1; }
 
-  .btn-add { display: flex; align-items: center; gap: .5rem; background: transparent; color: var(--text); border: 1px solid var(--brd2); border-radius: var(--pill); padding: .6rem 1.1rem; font-family: var(--ff-b); font-size: .82rem; font-weight: 500; cursor: pointer; margin-top: auto; transition: background .2s, border-color .2s, color .2s, transform .15s; width: fit-content; }
+  .btn-add {
+    display: flex; align-items: center; gap: .5rem;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--brd2); border-radius: var(--pill);
+    padding: .6rem 1.1rem;
+    font-family: var(--ff-b); font-size: .82rem; font-weight: 500;
+    cursor: pointer; margin-top: auto;
+    transition: background .2s, border-color .2s, color .2s, transform .15s;
+    width: fit-content;
+  }
   .btn-add:hover  { background: var(--gold); border-color: var(--gold); color: #0a0a0a; transform: translateY(-1px); }
   .btn-add:active { transform: scale(.97); }
   .btn-add.is-added { background: #2d7a4f; border-color: #2d7a4f; color: #fff; }
   .btn-add__plus  { font-size: 1.1rem; line-height: 1; font-weight: 300; }
 
-  .cart { position: sticky; top: 80px; background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 1.7rem; }
+  /* ════ CARRITO ════ */
+  .cart {
+    position: sticky; top: 80px;
+    background: var(--card);
+    border: 1px solid var(--brd);
+    border-radius: 20px;
+    padding: 1.7rem;
+  }
   .cart__hdr { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--brd); }
   .cart__title { font-family: var(--ff-d); font-size: 1.55rem; font-weight: 700; flex: 1; }
   .cart__badge { background: var(--gold); color: #0a0a0a; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--pill); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; }
   .cart__empty { color: var(--muted); font-size: .85rem; font-style: italic; text-align: center; padding: 1.5rem 0; }
 
+  /* Items */
   .cart-item { display: flex; align-items: center; padding: .75rem .85rem; background: var(--dark); border-radius: 10px; margin-bottom: .45rem; animation: aSlideIn .25s ease; gap: .3rem; }
   .cart-item__name  { flex: 1; font-size: .85rem; font-weight: 500; }
   .cart-item__qty   { display: flex; align-items: center; gap: .45rem; margin: 0 .6rem; }
@@ -257,21 +330,50 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   .qty-num { min-width: 16px; text-align: center; font-size: .82rem; font-weight: 600; }
   .cart-item__price { font-family: var(--ff-d); font-size: .98rem; font-weight: 700; color: var(--gold); min-width: 52px; text-align: right; }
 
+  /* Resumen */
   #cart-summary { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--brd); }
   .cart__row { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); padding: .28rem 0; }
   .cart__row--total { font-family: var(--ff-d); font-size: 1.15rem; font-weight: 700; color: var(--text); padding-top: .7rem; margin-top: .4rem; border-top: 1px solid var(--brd); }
   .cart__row--total span:last-child { color: var(--gold); }
 
-  .btn-order { width: 100%; margin-top: 1.2rem; background: var(--gold); color: #0a0a0a; border: none; padding: .9rem; border-radius: var(--pill); font-family: var(--ff-d); font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: .02em; box-shadow: 0 0 24px rgba(201,168,76,.22); transition: background .2s, transform .2s, box-shadow .2s; }
+  .btn-order {
+    width: 100%; margin-top: 1.2rem;
+    background: var(--gold); color: #0a0a0a; border: none;
+    padding: .9rem; border-radius: var(--pill);
+    font-family: var(--ff-d); font-size: 1rem; font-weight: 700;
+    cursor: pointer; letter-spacing: .02em;
+    box-shadow: 0 0 24px rgba(201,168,76,.22);
+    transition: background .2s, transform .2s, box-shadow .2s;
+  }
   .btn-order:hover { background: var(--goldlt); transform: translateY(-2px); box-shadow: 0 0 36px rgba(201,168,76,.38); }
 
-  .cart-pill { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: .8rem; background: var(--gold); color: #0a0a0a; border: none; padding: .85rem 1.8rem; border-radius: var(--pill); font-family: var(--ff-b); font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap; box-shadow: 0 8px 32px rgba(201,168,76,.35); transition: background .2s, transform .2s; }
+  /* ════ PILL MÓVIL ════ */
+  .cart-pill {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 150;
+    display: flex; align-items: center; gap: .8rem;
+    background: var(--gold); color: #0a0a0a; border: none;
+    padding: .85rem 1.8rem; border-radius: var(--pill);
+    font-family: var(--ff-b); font-size: .88rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(201,168,76,.35);
+    transition: background .2s, transform .2s;
+  }
   .cart-pill:hover { background: var(--goldlt); transform: translateX(-50%) translateY(-2px); }
   .cart-pill__n { background: #0a0a0a; color: var(--gold); width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; }
 
+  /* ════ MODALES ════ */
   .modal-bg { position: fixed; inset: 0; z-index: 300; background: rgba(10,10,10,.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: aFade .2s ease; }
   .modal-bg[hidden] { display: none; }
-  .modal { background: var(--card); border: 1px solid var(--brd); border-radius: 22px; padding: 2.2rem; width: 100%; max-width: 460px; position: relative; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,.6); animation: aSlideUp .3s ease; }
+
+  .modal {
+    background: var(--card); border: 1px solid var(--brd);
+    border-radius: 22px; padding: 2.2rem;
+    width: 100%; max-width: 460px; position: relative;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+    animation: aSlideUp .3s ease;
+  }
   .modal__x { position: absolute; top: 1.2rem; right: 1.4rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; transition: color .2s; }
   .modal__x:hover { color: var(--text); }
   .modal__title { font-family: var(--ff-d); font-size: 1.9rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: 1.6rem; }
@@ -289,6 +391,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   .pay-opt span:first-of-type { font-size: 1.25rem; }
 
   .modal__summary { background: var(--dark); border: 1px solid var(--brd); border-radius: 10px; padding: 1rem; margin: 1.2rem 0; font-size: .86rem; color: var(--muted); }
+
   .btn-confirm { width: 100%; padding: .9rem; background: var(--gold); color: #0a0a0a; border: none; border-radius: var(--pill); font-family: var(--ff-d); font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: .02em; box-shadow: 0 0 24px rgba(201,168,76,.2); transition: background .2s, transform .2s; }
   .btn-confirm:hover { background: var(--goldlt); transform: translateY(-1px); }
   .btn-confirm:disabled { opacity: .6; cursor: not-allowed; transform: none; }
@@ -298,6 +401,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   .modal--ok h2 { font-family: var(--ff-d); font-size: 1.9rem; font-weight: 900; margin-bottom: .8rem; }
   .modal--ok p  { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 1.8rem; }
 
+  /* ════ KEYFRAMES ════ */
   @keyframes aCard    { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
   @keyframes aSlideIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
   @keyframes aFade    { from { opacity:0; } to { opacity:1; } }
@@ -307,6 +411,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   @keyframes aPulse   { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.4; transform:scale(1.6); } }
   @keyframes aScroll  { 0% { left:-100%; } 100% { left:100%; } }
 
+  /* ════ RESPONSIVE ════ */
   @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; padding: 2rem 1.2rem; }
     .cart { position: static; display: none; }
@@ -321,13 +426,23 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     .navbar__link { display: none; }
     .hero { padding: 3.5rem 1.2rem 3rem; min-height: auto; }
     .hero__scroll { display: none; }
-    .products__grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
-    .card__img-wrap { height: 140px; }
-    .card__body { padding: .9rem; }
-    .card__name { font-size: 1.1rem; }
+
+    /* 2 columnas siempre en móvil */
+    .products__grid { grid-template-columns: 1fr 1fr !important; gap: .7rem; }
+    .card__img-wrap { height: 130px; }
+    .card__body { padding: .8rem; gap: .4rem; }
+    .card__name { font-size: 1rem; }
     .card__desc { display: none; }
-    .card__price { font-size: 1.1rem; }
-    .btn-add { padding: .5rem .9rem; font-size: .76rem; }
+    .card__top { flex-direction: column; gap: .2rem; align-items: flex-start; }
+    .card__price { font-size: 1rem; }
+    .btn-add { padding: .45rem .8rem; font-size: .74rem; gap: .35rem; }
+    .btn-add__label { display: none; }   /* solo el + en móvil pequeño */
+  }
+
+  @media (max-width: 380px) {
+    .card__img-wrap { height: 110px; }
+    .card__body { padding: .65rem; }
+    .card__name { font-size: .92rem; }
   }
 </style>
 
@@ -341,9 +456,11 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   )
 
+  // ── Estado ─────────────────────────────────────────────────
   let cart: CartItem[] = JSON.parse(localStorage.getItem('isa-cart') ?? '[]')
   const saveCart = () => localStorage.setItem('isa-cart', JSON.stringify(cart))
 
+  // ── DOM ────────────────────────────────────────────────────
   const els = {
     items:    document.getElementById('cart-items')          as HTMLElement,
     summary:  document.getElementById('cart-summary')        as HTMLElement,
@@ -364,17 +481,19 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     confirm:  document.getElementById('btn-confirm')         as HTMLButtonElement,
   }
 
+  // ── Render ─────────────────────────────────────────────────
   function renderCart(): void {
     const empty = cart.length === 0
+
     els.items.innerHTML = empty
-      ? '<p class="cart__empty">A\u00FAn no has agregado nada.</p>'
+      ? '<p class="cart__empty">Aún no has agregado nada.</p>'
       : cart.map(it => `
           <div class="cart-item" data-id="${it.id}">
             <span class="cart-item__name">${it.name}</span>
             <div class="cart-item__qty">
-              <button class="qty-btn qty-minus" data-id="${it.id}">\u2212</button>
+              <button class="qty-btn qty-minus" data-id="${it.id}">−</button>
               <span class="qty-num">${it.qty}</span>
-              <button class="qty-btn qty-plus" data-id="${it.id}">+</button>
+              <button class="qty-btn qty-plus"  data-id="${it.id}">+</button>
             </div>
             <span class="cart-item__price">$${(it.price * it.qty).toFixed(2)}</span>
           </div>`).join('')
@@ -408,7 +527,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     els.pill.toggleAttribute('hidden', empty)
   }
 
-  // Agregar al carrito
+  // ── Agregar ────────────────────────────────────────────────
   document.querySelectorAll<HTMLButtonElement>('.btn-add').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = +btn.dataset.id!, name = btn.dataset.name ?? '', price = +btn.dataset.price!
@@ -416,31 +535,24 @@ const { data: products } = await supabase.from('productos').select('*').order('i
       ex ? ex.qty++ : cart.push({ id, name, price, qty: 1 })
       saveCart(); renderCart()
 
-      const lbl  = btn.querySelector<HTMLElement>('.btn-add__label')!
-      const plus = btn.querySelector<HTMLElement>('.btn-add__plus')!
-      btn.classList.add('is-added')
-      plus.textContent = '\u2713'
-      lbl.textContent  = 'Agregado'
-      setTimeout(() => {
-        btn.classList.remove('is-added')
-        plus.textContent = '+'
-        lbl.textContent  = 'Agregar al pedido'
-      }, 1200)
+      const lbl = btn.querySelector<HTMLElement>('.btn-add__label')!
+      btn.classList.add('is-added'); lbl.textContent = '✓ Agregado'
+      setTimeout(() => { btn.classList.remove('is-added'); lbl.textContent = 'Agregar al pedido' }, 1200)
     })
   })
 
-  // Pill movil
+  // ── Pill ───────────────────────────────────────────────────
   els.pill.addEventListener('click', () => {
     const open = els.panel.classList.toggle('is-open')
     document.body.style.overflow = open ? 'hidden' : ''
   })
 
-  // Abrir modal
+  // ── Abrir modal ────────────────────────────────────────────
   els.btnOrder.addEventListener('click', () => {
     const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0)
     const total = sub * 1.16
     els.orderSum.innerHTML =
-      cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>${i.name} \u00D7${i.qty}</span><span style="font-weight:600;color:var(--text)">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('') +
+      cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>${i.name} ×${i.qty}</span><span style="font-weight:600;color:var(--text)">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('') +
       `<hr style="margin:8px 0;border-color:var(--brd)"/><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total c/IVA</span><span style="color:var(--gold)">$${total.toFixed(2)}</span></div>`
     els.modalOv.removeAttribute('hidden')
     document.body.style.overflow = 'hidden'
@@ -449,12 +561,12 @@ const { data: products } = await supabase.from('productos').select('*').order('i
   const closeModal = () => { els.modalOv.setAttribute('hidden',''); document.body.style.overflow = '' }
   document.getElementById('modal-close')?.addEventListener('click', closeModal)
 
-  // Confirmar pedido
+  // ── Confirmar ──────────────────────────────────────────────
   els.confirm.addEventListener('click', async () => {
     const name    = els.name.value.trim()
     const table   = els.table.value.trim()
     const payment = document.querySelector<HTMLInputElement>('input[name="payment"]:checked')?.value ?? 'efectivo'
-    if (!name || !table) { alert('Completa tu nombre y mesa/direcci\u00F3n.'); return }
+    if (!name || !table) { alert('Completa tu nombre y mesa/dirección.'); return }
 
     const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0)
     const total = sub * 1.16
@@ -484,7 +596,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     } catch (e) {
       console.error(e); alert('Hubo un problema. Intenta de nuevo.')
     } finally {
-      els.confirm.textContent = 'Confirmar Pedido \u2192'; els.confirm.disabled = false
+      els.confirm.textContent = 'Confirmar Pedido →'; els.confirm.disabled = false
     }
   })
 
@@ -492,7 +604,7 @@ const { data: products } = await supabase.from('productos').select('*').order('i
     els.modalOk.setAttribute('hidden',''); document.body.style.overflow = ''
   })
 
-  // Auth
+  // ── Auth ───────────────────────────────────────────────────
   async function checkAuth() {
     const { data: { user } } = await supabase.auth.getUser()
     ;(document.getElementById('nav-auth') as HTMLElement).style.display = user ? 'none' : 'flex'
