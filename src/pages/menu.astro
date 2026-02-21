@@ -7,120 +7,143 @@ const supabase = createClient(
   import.meta.env.PUBLIC_SUPABASE_ANON_KEY
 )
 
-const { data: products } = await supabase
-  .from('productos')
-  .select('*')
-  .order('id')
+const { data: products } = await supabase.from('productos').select('*').order('id')
 ---
 
 <Layout title="Menu - Cafeteria Isa">
   <main>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-      <a href="/" class="nav-logo">
-        <img src="/img/machapaCoffe.png" alt="Logo" />
-        <span>Cafeter&iacute;a Isa</span>
+    <nav class="navbar" id="navbar">
+      <a href="/" class="navbar__logo">
+        <img src="/img/machapaCoffe.png" alt="Cafetería Isa" width="100" height="42" />
+        <span>Cafeter&iacute;a <em>Isa</em></span>
       </a>
-      <div class="nav-links">
-        <div id="nav-auth">
-          <a href="/login"    class="btn-nav-ghost">Iniciar sesi&oacute;n</a>
-          <a href="/registro" class="btn-nav-solid">Registrarse</a>
+      <div class="navbar__links">
+        <div id="nav-auth" class="navbar__auth">
+          <a href="/login"    class="navbar__link">Entrar</a>
+          <a href="/registro" class="btn btn--gold btn--sm">Registrarse</a>
         </div>
-        <div id="nav-user" style="display:none">
-          <a href="/perfil" class="btn-nav-ghost">Mi perfil</a>
-          <button id="btn-logout" class="btn-nav-solid">Salir</button>
+        <div id="nav-user" class="navbar__auth" style="display:none">
+          <a href="/perfil"       class="navbar__link">Mi perfil</a>
+          <button id="btn-logout" class="btn btn--gold btn--sm">Salir</button>
         </div>
       </div>
     </nav>
 
-    <!-- HEADER -->
-    <section class="page-header">
-      <a href="/" class="back-link">&larr; Inicio</a>
-      <h1>Nuestro Men&uacute;</h1>
-      <p>Escoge tu favorito y agr&eacute;galo al carrito</p>
-    </section>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+      <div class="hero__body">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Mazatl&aacute;n &bull; Caf&eacute; artesanal</p>
+        <h1 class="hero__title">
+          <span>Lo mejor</span>
+          <span>de <em>la casa</em></span>
+        </h1>
+        <p class="hero__sub">Granos seleccionados, preparados con obsesi&oacute;n por el detalle.</p>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><div class="hero__scroll-line"></div><span>scroll</span></div>
+    </header>
 
-    <!-- PRODUCTOS -->
-    <section class="products">
-      <div class="grid">
-        {products && products.map(p => (
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src={p.imagen} alt={p.nombre} />
-              <div class="card-img-overlay"></div>
-            </div>
-            <div class="card-body">
-              <h3>{p.nombre}</h3>
-              <p>{p.descripcion}</p>
-              <div class="card-footer">
-                <span class="card-price">${p.precio}</span>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {["Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado",
+          "Café Americano","Cappuccino","Latte","Irish Coffee","Macchiato","Cortado"].map(s => (
+          <span>{s} &bull;</span>
+        ))}
+      </div>
+    </div>
+
+    <!-- PRODUCTOS + CARRITO -->
+    <div class="layout">
+
+      <section class="products">
+        <div class="products__grid">
+          {products?.map((p, i) => (
+            <article class="card" style={`--i:${i}`}>
+              <div class="card__img-wrap">
+                <img src={p.imagen} alt={p.nombre} loading="lazy" class="card__img" />
+                <div class="card__glow" aria-hidden="true"></div>
+                <span class="card__num">0{i + 1}</span>
+              </div>
+              <div class="card__body">
+                <div class="card__top">
+                  <h2 class="card__name">{p.nombre}</h2>
+                  <span class="card__price">${p.precio.toFixed(2)}</span>
+                </div>
+                <p class="card__desc">{p.descripcion}</p>
                 <button
                   class="btn-add"
                   data-id={p.id}
                   data-name={p.nombre}
                   data-price={p.precio}
-                >+ Agregar</button>
+                >
+                  <span class="btn-add__plus" aria-hidden="true">+</span>
+                  <span class="btn-add__label">Agregar al pedido</span>
+                </button>
               </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- CARRITO -->
-    <section class="cart-section">
-      <div class="cart-box">
-        <h2>Tu pedido</h2>
-        <div id="cart-items">
-          <p class="cart-empty">A&uacute;n no has agregado nada.</p>
+            </article>
+          ))}
         </div>
-        <div id="cart-summary" style="display:none">
-          <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0</span></div>
-          <div class="summary-row"><span>IVA (16%)</span><span id="iva">$0</span></div>
-          <div class="summary-row total-row"><span>Total</span><span id="total-final">$0</span></div>
-        </div>
-        <button id="btn-order" class="btn-order" style="display:none">
-          Finalizar pedido &#10003;
-        </button>
-      </div>
-    </section>
+      </section>
 
-    <!-- MODAL CHECKOUT -->
-    <div id="modal-overlay" class="modal-overlay" style="display:none">
+      <!-- CARRITO STICKY -->
+      <aside class="cart" id="cart-panel">
+        <div class="cart__hdr">
+          <h2 class="cart__title">Tu Pedido</h2>
+          <span class="cart__badge" id="cart-count">0</span>
+        </div>
+        <div id="cart-items"><p class="cart__empty">A&uacute;n no has agregado nada.</p></div>
+        <div id="cart-summary" hidden>
+          <div class="cart__row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+          <div class="cart__row"><span>IVA (16%)</span><span id="iva">$0.00</span></div>
+          <div class="cart__row cart__row--total"><span>Total</span><span id="total-final">$0.00</span></div>
+        </div>
+        <button class="btn-order" id="btn-order" hidden>Finalizar Pedido &rarr;</button>
+      </aside>
+    </div>
+
+    <!-- Pill flotante móvil -->
+    <button class="cart-pill" id="cart-pill" hidden>
+      &#128722; Ver pedido &nbsp;<span class="cart-pill__n" id="cart-pill-count">0</span>
+    </button>
+
+    <!-- MODAL PEDIDO -->
+    <div id="modal-overlay" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal">
-        <button id="modal-close" class="modal-close">&times;</button>
-        <h2>Finalizar pedido</h2>
-        <p class="modal-subtitle">Completa tus datos</p>
+        <button id="modal-close" class="modal__x" aria-label="Cerrar">&times;</button>
+        <p class="eyebrow" style="margin-bottom:.5rem">Casi listo</p>
+        <h2 class="modal__title" id="modal-title">Finalizar Pedido</h2>
 
-        <div class="form-group">
-          <label>Nombre</label>
-          <input id="input-name" type="text" placeholder="Tu nombre" />
+        <div class="field">
+          <label for="input-name">Tu nombre</label>
+          <input id="input-name" type="text" placeholder="¿Cómo te llamamos?" autocomplete="given-name" />
         </div>
-        <div class="form-group">
-          <label>Mesa o direcci&oacute;n</label>
-          <input id="input-table" type="text" placeholder="Mesa 4 / Calle..." />
+        <div class="field">
+          <label for="input-table">Mesa o dirección</label>
+          <input id="input-table" type="text" placeholder="Mesa 4 / Calle Libertad..." />
         </div>
-        <div class="form-group">
-          <label>M&eacute;todo de pago</label>
-          <div class="payment-options">
-            <label class="pay-opt"><input type="radio" name="payment" value="efectivo" checked /> Efectivo</label>
-            <label class="pay-opt"><input type="radio" name="payment" value="tarjeta" /> Tarjeta</label>
-            <label class="pay-opt"><input type="radio" name="payment" value="transferencia" /> Transferencia</label>
+        <div class="field">
+          <label>Método de pago</label>
+          <div class="pay-grid">
+            <label class="pay-opt"><input type="radio" name="payment" value="efectivo" checked /><span>&#128176;</span>Efectivo</label>
+            <label class="pay-opt"><input type="radio" name="payment" value="tarjeta" /><span>&#128179;</span>Tarjeta</label>
+            <label class="pay-opt"><input type="radio" name="payment" value="transferencia" /><span>&#128241;</span>Transferencia</label>
           </div>
         </div>
 
-        <div id="order-summary-modal" class="order-summary-modal"></div>
-
-        <button id="btn-confirm" class="btn-confirm">Confirmar pedido</button>
+        <div id="order-summary-modal" class="modal__summary"></div>
+        <button id="btn-confirm" class="btn-confirm">Confirmar Pedido &rarr;</button>
       </div>
     </div>
 
-    <!-- MODAL ÉXITO -->
-    <div id="modal-success" class="modal-overlay" style="display:none">
-      <div class="modal modal-success-box">
-        <div class="success-icon">&#10003;</div>
-        <h2>&#161;Pedido confirmado!</h2>
+    <!-- MODAL EXITO -->
+    <div id="modal-success" class="modal-bg" hidden role="dialog" aria-modal="true">
+      <div class="modal modal--ok">
+        <div class="ok-icon">&#10003;</div>
+        <h2>&#161;Pedido Confirmado!</h2>
         <p id="success-msg"></p>
         <button id="btn-success-close" class="btn-confirm">Listo</button>
       </div>
@@ -130,753 +153,355 @@ const { data: products } = await supabase
 </Layout>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap');
 
   :root {
-    --espresso:   #2c1a0e;
-    --mocha:      #6f4e37;
-    --latte:      #c9a27a;
-    --cream:      #f7f0e6;
-    --foam:       #fdfaf5;
-    --gold:       #e8a838;
-    --text:       #3a2518;
-    --text-light: #7a6352;
+    --bg:     #0a0a0a;
+    --dark:   #111111;
+    --card:   #161616;
+    --brd:    #252525;
+    --brd2:   #2f2f2f;
+    --gold:   #c9a84c;
+    --goldlt: #e8c97a;
+    --text:   #e8e0d5;
+    --muted:  #6b6259;
+    --accent: #d4622a;
+    --ff-d: 'Fraunces', serif;
+    --ff-b: 'DM Sans', sans-serif;
+    --r:    14px;
+    --pill: 100px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--ff-b); background: var(--bg); color: var(--text); overflow-x: hidden; }
+  em   { font-style: italic; color: var(--gold); }
 
-  main {
-    font-family: 'Lato', sans-serif;
-    color: var(--text);
-    background: var(--foam);
-    min-height: 100vh;
-  }
+  .btn { display: inline-block; cursor: pointer; border: none; font-family: var(--ff-b); font-weight: 600; text-decoration: none; border-radius: var(--pill); transition: background .2s, transform .2s; }
+  .btn--gold { background: var(--gold); color: #0a0a0a; padding: .65rem 1.5rem; }
+  .btn--gold:hover { background: var(--goldlt); transform: translateY(-1px); }
+  .btn--sm { padding: .38rem .95rem; font-size: .8rem; }
 
-  /* ?? NAVBAR ?? */
+  .eyebrow { display: flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: aPulse 2s ease-in-out infinite; }
+
   .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(44,26,14,0.95);
-    backdrop-filter: blur(10px);
-    padding: 0.7rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(201,162,122,0.2);
+    position: sticky; top: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 2.5rem;
+    background: rgba(10,10,10,.93);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--brd);
   }
+  .navbar__logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); font-family: var(--ff-d); font-size: 1.05rem; font-weight: 700; }
+  .navbar__logo img { object-fit: contain; filter: drop-shadow(0 0 8px rgba(201,168,76,.3)); }
+  .navbar__links { display: flex; align-items: center; gap: 1.2rem; }
+  .navbar__auth  { display: flex; align-items: center; gap: .8rem; }
+  .navbar__link  { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .navbar__link:hover { color: var(--text); }
 
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    text-decoration: none;
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 56vh;
+    display: flex; align-items: flex-end;
+    padding: 5rem 2.5rem 4rem;
+    background: var(--dark);
   }
+  .hero__glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .1; pointer-events: none; }
+  .hero__glow--1 { width: 580px; height: 580px; background: var(--gold); top: -220px; right: -80px; animation: aGlow 9s ease-in-out infinite; }
+  .hero__glow--2 { width: 380px; height: 380px; background: var(--accent); bottom: -120px; left: 5%; animation: aGlow 11s ease-in-out infinite reverse; }
+  .hero__body { position: relative; z-index: 1; max-width: 680px; }
+  .hero__body .eyebrow { margin-bottom: 1.4rem; }
+  .hero__title { font-family: var(--ff-d); font-size: clamp(3.2rem, 7vw, 6rem); font-weight: 900; line-height: .95; letter-spacing: -.03em; color: var(--text); margin-bottom: 1.2rem; display: flex; flex-direction: column; }
+  .hero__sub { font-size: 1rem; font-weight: 300; color: var(--muted); max-width: 400px; }
+  .hero__scroll { position: absolute; bottom: 2rem; right: 2.5rem; display: flex; align-items: center; gap: .7rem; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .hero__scroll-line { width: 36px; height: 1px; background: var(--muted); position: relative; overflow: hidden; }
+  .hero__scroll-line::after { content: ''; position: absolute; inset-block: 0; left: -100%; width: 100%; background: var(--gold); animation: aScroll 2s ease-in-out infinite; }
 
-  .nav-logo img {
-    width: 200;
-    height: 38px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  .marquee { overflow: hidden; background: var(--gold); padding: .72rem 0; }
+  .marquee__track { display: flex; gap: 2.5rem; white-space: nowrap; color: #0a0a0a; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; animation: aMarquee 22s linear infinite; }
+
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; max-width: 1280px; margin: 0 auto; padding: 3rem 2rem; align-items: start; }
+
+  .products__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+
+  .card { background: var(--card); border: 1px solid var(--brd); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s cubic-bezier(.4,0,.2,1), border-color .3s; animation: aCard .55s ease both; animation-delay: calc(var(--i) * .07s); }
+  .card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.5); }
+  .card__img-wrap { position: relative; height: 200px; overflow: hidden; }
+  .card__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+  .card:hover .card__img { transform: scale(1.07); }
+  .card__glow { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.85) 0%, rgba(10,10,10,.1) 55%, transparent 100%); }
+  .card__num { position: absolute; top: .9rem; left: 1rem; font-family: var(--ff-d); font-size: .78rem; font-weight: 700; color: rgba(255,255,255,.45); letter-spacing: .06em; }
+  .card__body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+  .card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+  .card__name { font-family: var(--ff-d); font-size: 1.35rem; font-weight: 700; color: var(--text); line-height: 1.1; flex: 1; }
+  .card__price { font-family: var(--ff-d); font-size: 1.3rem; font-weight: 900; color: var(--gold); white-space: nowrap; text-shadow: 0 0 20px rgba(201,168,76,.3); }
+  .card__desc { font-size: .83rem; font-weight: 300; color: var(--muted); line-height: 1.5; flex: 1; }
+
+  .btn-add { display: flex; align-items: center; gap: .5rem; background: transparent; color: var(--text); border: 1px solid var(--brd2); border-radius: var(--pill); padding: .6rem 1.1rem; font-family: var(--ff-b); font-size: .82rem; font-weight: 500; cursor: pointer; margin-top: auto; transition: background .2s, border-color .2s, color .2s, transform .15s; width: fit-content; }
+  .btn-add:hover  { background: var(--gold); border-color: var(--gold); color: #0a0a0a; transform: translateY(-1px); }
+  .btn-add:active { transform: scale(.97); }
+  .btn-add.is-added { background: #2d7a4f; border-color: #2d7a4f; color: #fff; }
+  .btn-add__plus  { font-size: 1.1rem; line-height: 1; font-weight: 300; }
+
+  .cart { position: sticky; top: 80px; background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 1.7rem; }
+  .cart__hdr { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--brd); }
+  .cart__title { font-family: var(--ff-d); font-size: 1.55rem; font-weight: 700; flex: 1; }
+  .cart__badge { background: var(--gold); color: #0a0a0a; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--pill); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; }
+  .cart__empty { color: var(--muted); font-size: .85rem; font-style: italic; text-align: center; padding: 1.5rem 0; }
+
+  .cart-item { display: flex; align-items: center; padding: .75rem .85rem; background: var(--dark); border-radius: 10px; margin-bottom: .45rem; animation: aSlideIn .25s ease; gap: .3rem; }
+  .cart-item__name  { flex: 1; font-size: .85rem; font-weight: 500; }
+  .cart-item__qty   { display: flex; align-items: center; gap: .45rem; margin: 0 .6rem; }
+  .qty-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--brd2); background: transparent; color: var(--text); font-size: .82rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color .15s, background .15s; line-height: 1; }
+  .qty-btn:hover { border-color: var(--gold); }
+  .qty-num { min-width: 16px; text-align: center; font-size: .82rem; font-weight: 600; }
+  .cart-item__price { font-family: var(--ff-d); font-size: .98rem; font-weight: 700; color: var(--gold); min-width: 52px; text-align: right; }
+
+  #cart-summary { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--brd); }
+  .cart__row { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); padding: .28rem 0; }
+  .cart__row--total { font-family: var(--ff-d); font-size: 1.15rem; font-weight: 700; color: var(--text); padding-top: .7rem; margin-top: .4rem; border-top: 1px solid var(--brd); }
+  .cart__row--total span:last-child { color: var(--gold); }
+
+  .btn-order { width: 100%; margin-top: 1.2rem; background: var(--gold); color: #0a0a0a; border: none; padding: .9rem; border-radius: var(--pill); font-family: var(--ff-d); font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: .02em; box-shadow: 0 0 24px rgba(201,168,76,.22); transition: background .2s, transform .2s, box-shadow .2s; }
+  .btn-order:hover { background: var(--goldlt); transform: translateY(-2px); box-shadow: 0 0 36px rgba(201,168,76,.38); }
+
+  .cart-pill { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: .8rem; background: var(--gold); color: #0a0a0a; border: none; padding: .85rem 1.8rem; border-radius: var(--pill); font-family: var(--ff-b); font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap; box-shadow: 0 8px 32px rgba(201,168,76,.35); transition: background .2s, transform .2s; }
+  .cart-pill:hover { background: var(--goldlt); transform: translateX(-50%) translateY(-2px); }
+  .cart-pill__n { background: #0a0a0a; color: var(--gold); width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; }
+
+  .modal-bg { position: fixed; inset: 0; z-index: 300; background: rgba(10,10,10,.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: aFade .2s ease; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: var(--card); border: 1px solid var(--brd); border-radius: 22px; padding: 2.2rem; width: 100%; max-width: 460px; position: relative; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,.6); animation: aSlideUp .3s ease; }
+  .modal__x { position: absolute; top: 1.2rem; right: 1.4rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; transition: color .2s; }
+  .modal__x:hover { color: var(--text); }
+  .modal__title { font-family: var(--ff-d); font-size: 1.9rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: 1.6rem; }
+
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .45rem; }
+  .field input[type="text"] { width: 100%; padding: .72rem 1rem; background: var(--dark); border: 1px solid var(--brd2); border-radius: 10px; color: var(--text); font-family: var(--ff-b); font-size: .9rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .field input[type="text"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+  .field input[type="text"]::placeholder { color: var(--muted); }
+
+  .pay-grid { display: flex; gap: .6rem; }
+  .pay-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .75rem .5rem; background: var(--dark); border: 1px solid var(--brd2); border-radius: 10px; cursor: pointer; font-size: .78rem; color: var(--muted); transition: border-color .2s, color .2s; }
+  .pay-opt:has(input:checked) { border-color: var(--gold); color: var(--text); }
+  .pay-opt input { display: none; }
+  .pay-opt span:first-of-type { font-size: 1.25rem; }
+
+  .modal__summary { background: var(--dark); border: 1px solid var(--brd); border-radius: 10px; padding: 1rem; margin: 1.2rem 0; font-size: .86rem; color: var(--muted); }
+  .btn-confirm { width: 100%; padding: .9rem; background: var(--gold); color: #0a0a0a; border: none; border-radius: var(--pill); font-family: var(--ff-d); font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: .02em; box-shadow: 0 0 24px rgba(201,168,76,.2); transition: background .2s, transform .2s; }
+  .btn-confirm:hover { background: var(--goldlt); transform: translateY(-1px); }
+  .btn-confirm:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  .modal--ok { text-align: center; padding: 2.8rem 2.2rem; }
+  .ok-icon { width: 68px; height: 68px; border-radius: 50%; background: #2d7a4f; color: #fff; font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.4rem; font-weight: 700; }
+  .modal--ok h2 { font-family: var(--ff-d); font-size: 1.9rem; font-weight: 900; margin-bottom: .8rem; }
+  .modal--ok p  { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 1.8rem; }
+
+  @keyframes aCard    { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes aSlideIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes aFade    { from { opacity:0; } to { opacity:1; } }
+  @keyframes aSlideUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes aMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes aGlow    { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(25px,-18px) scale(1.08); } }
+  @keyframes aPulse   { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.4; transform:scale(1.6); } }
+  @keyframes aScroll  { 0% { left:-100%; } 100% { left:100%; } }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; padding: 2rem 1.2rem; }
+    .cart { position: static; display: none; }
+    .cart.is-open { display: block; position: fixed; inset: 0; z-index: 250; border-radius: 0; overflow-y: auto; padding: 2rem 1.5rem; }
+    .cart-pill { display: flex !important; }
   }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  #nav-auth, #nav-user {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .btn-nav-ghost {
-    color: rgba(255,255,255,0.85);
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 0.4rem 1rem;
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .btn-nav-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-  .btn-nav-solid {
-    background: var(--gold);
-    color: var(--espresso);
-    border: none;
-    padding: 0.4rem 1.1rem;
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'Lato', sans-serif;
-    transition: background 0.2s;
-  }
-
-  .btn-nav-solid:hover { background: #f5bc4a; }
-
-  /* ?? HEADER ?? */
-  .page-header {
-    background: linear-gradient(135deg, var(--espresso), var(--mocha));
-    color: white;
-    padding: 3.5rem 2rem 2.5rem;
-    text-align: center;
-    position: relative;
-  }
-
-  .back-link {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    color: rgba(255,255,255,0.7);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s;
-  }
-
-  .back-link:hover { color: var(--gold); }
-
-  .page-header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-bottom: 0.5rem;
-  }
-
-  .page-header p {
-    color: rgba(255,255,255,0.7);
-    font-weight: 300;
-  }
-
-  /* ?? PRODUCTOS ?? */
-  .products {
-    padding: 3.5rem 2rem;
-    background: var(--cream);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.8rem;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .card {
-    background: #fff;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(44,26,14,0.08);
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 36px rgba(44,26,14,0.14);
-  }
-
-  .card-img-wrap {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card-img-wrap img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.5s;
-  }
-
-  .card:hover .card-img-wrap img { transform: scale(1.06); }
-
-  .card-img-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(44,26,14,0.2) 0%, transparent 60%);
-  }
-
-  .card-body {
-    padding: 1.2rem 1.4rem 1.4rem;
-  }
-
-  .card-body h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    color: var(--espresso);
-    margin-bottom: 0.3rem;
-  }
-
-  .card-body > p {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    font-weight: 300;
-    margin-bottom: 1rem;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .card-price {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--mocha);
-  }
-
-  .btn-add {
-    background: var(--gold);
-    color: var(--espresso);
-    border: none;
-    padding: 0.5rem 1.1rem;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 3px 10px rgba(232,168,56,0.3);
-  }
-
-  .btn-add:hover {
-    background: #f5bc4a;
-    transform: scale(1.05);
-    box-shadow: 0 5px 16px rgba(232,168,56,0.45);
-  }
-
-  .btn-add:active { transform: scale(0.97); }
-
-  /* ?? CARRITO ?? */
-  .cart-section {
-    padding: 3rem 2rem 5rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .cart-box {
-    background: #fff;
-    border-radius: 20px;
-    padding: 2rem;
-    width: 100%;
-    max-width: 500px;
-    box-shadow: 0 4px 24px rgba(44,26,14,0.1);
-    border: 1px solid rgba(201,162,122,0.3);
-  }
-
-  .cart-box h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    color: var(--espresso);
-    margin-bottom: 1.2rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--cream);
-  }
-
-  .cart-empty {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    font-style: italic;
-    text-align: center;
-    padding: 1.5rem 0;
-  }
-
-  .cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--cream);
-    font-size: 0.95rem;
-    animation: slideIn 0.25s ease;
-  }
-
-  .cart-item span:last-child {
-    font-weight: 700;
-    color: var(--mocha);
-  }
-
-  .cart-item-remove {
-    background: none;
-    border: none;
-    color: #ccc;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 0 0.4rem;
-    transition: color 0.2s;
-  }
-
-  .cart-item-remove:hover { color: #e74c3c; }
-
-  .cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-top: 1rem;
-    padding-top: 0.8rem;
-    color: var(--espresso);
-  }
-
-  .summary-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.95rem;
-    padding: 0.4rem 0;
-    color: var(--text-light);
-    border-top: 1px solid var(--cream);
-  }
-
-  .total-row {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--espresso);
-    padding-top: 0.7rem;
-    margin-top: 0.3rem;
-  }
-
-  .total-row span:last-child { color: var(--gold); font-size: 1.2rem; }
-
-  .btn-order {
-    width: 100%;
-    margin-top: 1.2rem;
-    background: linear-gradient(135deg, var(--espresso), var(--mocha));
-    color: white;
-    border: none;
-    padding: 0.9rem;
-    border-radius: 100px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.2s;
-    box-shadow: 0 4px 16px rgba(44,26,14,0.25);
-  }
-
-  .btn-order:hover { opacity: 0.9; transform: translateY(-1px); }
-
-  /* ?? MODAL ?? */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(44,26,14,0.6);
-    backdrop-filter: blur(4px);
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: fadeIn 0.2s ease;
-  }
-
-  .modal {
-    background: #fff;
-    border-radius: 20px;
-    padding: 2rem;
-    width: 90%;
-    max-width: 420px;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(44,26,14,0.3);
-    animation: slideUp 0.3s ease;
-  }
-
-  .modal h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    color: var(--espresso);
-    margin-bottom: 0.3rem;
-  }
-
-  .modal-subtitle {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1.2rem;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--text-light);
-    cursor: pointer;
-    line-height: 1;
-  }
-
-  .modal-close:hover { color: var(--espresso); }
-
-  .form-group {
-    margin-bottom: 1.1rem;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--mocha);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.4rem;
-  }
-
-  .form-group input[type="text"] {
-    width: 100%;
-    padding: 0.65rem 1rem;
-    border: 1.5px solid var(--latte);
-    border-radius: 10px;
-    font-size: 0.95rem;
-    font-family: 'Lato', sans-serif;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .form-group input[type="text"]:focus { border-color: var(--mocha); }
-
-  .payment-options {
-    display: flex;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-  }
-
-  .pay-opt {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    cursor: pointer;
-    color: var(--text);
-  }
-
-  .order-summary-modal {
-    background: var(--cream);
-    border-radius: 10px;
-    padding: 0.9rem 1rem;
-    margin: 1.2rem 0;
-    font-size: 0.88rem;
-    color: var(--text-light);
-  }
-
-  .btn-confirm {
-    width: 100%;
-    background: var(--gold);
-    color: var(--espresso);
-    border: none;
-    padding: 0.85rem;
-    border-radius: 100px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    box-shadow: 0 4px 16px rgba(232,168,56,0.35);
-  }
-
-  .btn-confirm:hover { background: #f5bc4a; transform: translateY(-1px); }
-
-  .modal-success-box { text-align: center; }
-
-  .success-icon {
-    width: 64px;
-    height: 64px;
-    background: #5cb85c;
-    color: white;
-    font-size: 1.8rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
-  }
-
-  .modal-success-box h2 { margin-bottom: 0.5rem; }
-  .modal-success-box p  { color: var(--text-light); margin-bottom: 1.5rem; font-size: 0.95rem; }
-
-  /* qty controls */
-  .qty-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .qty-btn {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    border: 1.5px solid var(--latte);
-    background: #fff;
-    color: var(--mocha);
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s;
-    line-height: 1;
-  }
-
-  .qty-btn:hover { background: var(--cream); }
-
-  .qty-num {
-    min-width: 18px;
-    text-align: center;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-
-  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-10px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-
-  /* ?? RESPONSIVE MOVIL ?? */
-  @media (max-width: 640px) {
-    .navbar { padding: 0.6rem 1rem; }
-    .nav-logo span { font-size: 0.95rem; }
-    .btn-nav-ghost, .btn-nav-solid { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
-
-    .page-header { padding: 2rem 1rem 1.5rem; }
-    .page-header h1 { font-size: 1.8rem; }
-
-    .products { padding: 2rem 1rem; }
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
-    .card-img-wrap img { height: 130px; }
-    .card-body { padding: 0.8rem 1rem 1rem; }
-    .card-body h3 { font-size: 1rem; }
-    .card-body > p { font-size: 0.8rem; margin-bottom: 0.7rem; }
-    .card-price { font-size: 0.95rem; }
-    .btn-add { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
-
-    .cart-section { padding: 1.5rem 1rem 3rem; }
-    .cart-box { padding: 1.4rem; }
-
-    .modal { padding: 1.5rem; width: 95%; }
+  @media (min-width: 961px) { .cart-pill { display: none !important; } }
+
+  @media (max-width: 580px) {
+    .navbar { padding: .75rem 1rem; }
+    .navbar__logo img { width: 68px; height: 30px; }
+    .navbar__link { display: none; }
+    .hero { padding: 3.5rem 1.2rem 3rem; min-height: auto; }
+    .hero__scroll { display: none; }
+    .products__grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .card__img-wrap { height: 140px; }
+    .card__body { padding: .9rem; }
+    .card__name { font-size: 1.1rem; }
+    .card__desc { display: none; }
+    .card__price { font-size: 1.1rem; }
+    .btn-add { padding: .5rem .9rem; font-size: .76rem; }
   }
 </style>
 
 <script>
   import { createClient } from '@supabase/supabase-js'
+
+  interface CartItem { id: number; name: string; price: number; qty: number }
+
   const supabase = createClient(
     import.meta.env.PUBLIC_SUPABASE_URL,
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   )
 
-  interface CartItem { id: number; name: string; price: number; qty: number; }
+  let cart: CartItem[] = JSON.parse(localStorage.getItem('isa-cart') ?? '[]')
+  const saveCart = () => localStorage.setItem('isa-cart', JSON.stringify(cart))
 
-  // ?? PERSISTENCIA ??
-  let cart: CartItem[] = JSON.parse(localStorage.getItem('isa-cart') ?? '[]');
-
-  function saveCart() {
-    localStorage.setItem('isa-cart', JSON.stringify(cart));
+  const els = {
+    items:    document.getElementById('cart-items')          as HTMLElement,
+    summary:  document.getElementById('cart-summary')        as HTMLElement,
+    btnOrder: document.getElementById('btn-order')           as HTMLButtonElement,
+    count:    document.getElementById('cart-count')          as HTMLElement,
+    pill:     document.getElementById('cart-pill')           as HTMLButtonElement,
+    pillN:    document.getElementById('cart-pill-count')     as HTMLElement,
+    panel:    document.getElementById('cart-panel')          as HTMLElement,
+    subtotal: document.getElementById('subtotal')            as HTMLElement,
+    iva:      document.getElementById('iva')                 as HTMLElement,
+    total:    document.getElementById('total-final')         as HTMLElement,
+    modalOv:  document.getElementById('modal-overlay')       as HTMLElement,
+    modalOk:  document.getElementById('modal-success')       as HTMLElement,
+    orderSum: document.getElementById('order-summary-modal') as HTMLElement,
+    okMsg:    document.getElementById('success-msg')         as HTMLElement,
+    name:     document.getElementById('input-name')          as HTMLInputElement,
+    table:    document.getElementById('input-table')         as HTMLInputElement,
+    confirm:  document.getElementById('btn-confirm')         as HTMLButtonElement,
   }
 
-  // ?? AGREGAR AL CARRITO ??
+  function renderCart(): void {
+    const empty = cart.length === 0
+    els.items.innerHTML = empty
+      ? '<p class="cart__empty">A\u00FAn no has agregado nada.</p>'
+      : cart.map(it => `
+          <div class="cart-item" data-id="${it.id}">
+            <span class="cart-item__name">${it.name}</span>
+            <div class="cart-item__qty">
+              <button class="qty-btn qty-minus" data-id="${it.id}">\u2212</button>
+              <span class="qty-num">${it.qty}</span>
+              <button class="qty-btn qty-plus" data-id="${it.id}">+</button>
+            </div>
+            <span class="cart-item__price">$${(it.price * it.qty).toFixed(2)}</span>
+          </div>`).join('')
+
+    if (!empty) {
+      els.items.querySelectorAll<HTMLButtonElement>('.qty-plus').forEach(b => {
+        b.onclick = () => { const it = cart.find(i => i.id === +b.dataset.id!); if (it) { it.qty++; saveCart(); renderCart() } }
+      })
+      els.items.querySelectorAll<HTMLButtonElement>('.qty-minus').forEach(b => {
+        b.onclick = () => {
+          const idx = cart.findIndex(i => i.id === +b.dataset.id!)
+          if (idx < 0) return
+          cart[idx].qty > 1 ? cart[idx].qty-- : cart.splice(idx, 1)
+          saveCart(); renderCart()
+        }
+      })
+    }
+
+    const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0)
+    const iva   = sub * 0.16
+    const count = cart.reduce((s, i) => s + i.qty, 0)
+
+    els.subtotal.textContent = `$${sub.toFixed(2)}`
+    els.iva.textContent      = `$${iva.toFixed(2)}`
+    els.total.textContent    = `$${(sub + iva).toFixed(2)}`
+    els.count.textContent    = String(count)
+    els.pillN.textContent    = String(count)
+
+    els.summary.toggleAttribute('hidden', empty)
+    els.btnOrder.toggleAttribute('hidden', empty)
+    els.pill.toggleAttribute('hidden', empty)
+  }
+
+  // Agregar al carrito
   document.querySelectorAll<HTMLButtonElement>('.btn-add').forEach(btn => {
     btn.addEventListener('click', () => {
-      const id    = Number(btn.dataset.id);
-      const name  = btn.dataset.name ?? '';
-      const price = Number(btn.dataset.price);
-      const existing = cart.find(i => i.id === id);
-      if (existing) { existing.qty++; } else { cart.push({ id, name, price, qty: 1 }); }
-      saveCart();
-      renderCart();
-      btn.textContent = 'Agregado';
-      btn.style.background = '#5cb85c';
-      setTimeout(() => { btn.textContent = '+ Agregar'; btn.style.background = ''; }, 900);
-    });
-  });
+      const id = +btn.dataset.id!, name = btn.dataset.name ?? '', price = +btn.dataset.price!
+      const ex = cart.find(i => i.id === id)
+      ex ? ex.qty++ : cart.push({ id, name, price, qty: 1 })
+      saveCart(); renderCart()
 
-  // ?? RENDER CARRITO ??
-  function renderCart() {
-    const cartItems  = document.getElementById('cart-items')   as HTMLElement;
-    const cartSum    = document.getElementById('cart-summary') as HTMLElement;
-    const btnOrder   = document.getElementById('btn-order')    as HTMLElement;
-    const subtotalEl = document.getElementById('subtotal')     as HTMLElement;
-    const ivaEl      = document.getElementById('iva')          as HTMLElement;
-    const totalEl    = document.getElementById('total-final')  as HTMLElement;
+      const lbl  = btn.querySelector<HTMLElement>('.btn-add__label')!
+      const plus = btn.querySelector<HTMLElement>('.btn-add__plus')!
+      btn.classList.add('is-added')
+      plus.textContent = '\u2713'
+      lbl.textContent  = 'Agregado'
+      setTimeout(() => {
+        btn.classList.remove('is-added')
+        plus.textContent = '+'
+        lbl.textContent  = 'Agregar al pedido'
+      }, 1200)
+    })
+  })
 
-    if (cart.length === 0) {
-      cartItems.innerHTML = '<p class="cart-empty">Aun no has agregado nada.</p>';
-      cartSum.style.display  = 'none';
-      btnOrder.style.display = 'none';
-      return;
+  // Pill movil
+  els.pill.addEventListener('click', () => {
+    const open = els.panel.classList.toggle('is-open')
+    document.body.style.overflow = open ? 'hidden' : ''
+  })
+
+  // Abrir modal
+  els.btnOrder.addEventListener('click', () => {
+    const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0)
+    const total = sub * 1.16
+    els.orderSum.innerHTML =
+      cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>${i.name} \u00D7${i.qty}</span><span style="font-weight:600;color:var(--text)">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('') +
+      `<hr style="margin:8px 0;border-color:var(--brd)"/><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total c/IVA</span><span style="color:var(--gold)">$${total.toFixed(2)}</span></div>`
+    els.modalOv.removeAttribute('hidden')
+    document.body.style.overflow = 'hidden'
+  })
+
+  const closeModal = () => { els.modalOv.setAttribute('hidden',''); document.body.style.overflow = '' }
+  document.getElementById('modal-close')?.addEventListener('click', closeModal)
+
+  // Confirmar pedido
+  els.confirm.addEventListener('click', async () => {
+    const name    = els.name.value.trim()
+    const table   = els.table.value.trim()
+    const payment = document.querySelector<HTMLInputElement>('input[name="payment"]:checked')?.value ?? 'efectivo'
+    if (!name || !table) { alert('Completa tu nombre y mesa/direcci\u00F3n.'); return }
+
+    const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0)
+    const total = sub * 1.16
+    els.confirm.textContent = 'Guardando...'; els.confirm.disabled = true
+
+    try {
+      const { data: { user } } = await supabase.auth.getUser()
+      const { data: pedido }   = await supabase.from('pedidos')
+        .insert({ user_id: user?.id ?? null, total, status: 'pendiente', mesa: table, metodo_pago: payment })
+        .select().single()
+
+      if (pedido) await supabase.from('pedido_items').insert(
+        cart.map(i => ({ pedido_id: pedido.id, producto_id: i.id, nombre: i.name, precio: i.price, cantidad: i.qty }))
+      )
+
+      const prev = JSON.parse(localStorage.getItem('isa-orders') ?? '[]')
+      localStorage.setItem('isa-orders', JSON.stringify([...prev, {
+        id: pedido?.id ?? crypto.randomUUID(), customer: name, address: table, payment,
+        items: structuredClone(cart), subtotal: sub, iva: sub*.16, total,
+        date: new Date().toISOString(), status: 'pendiente',
+      }]))
+
+      els.okMsg.textContent = `Gracias ${name}! Tu pedido llega a "${table}" y pagas con ${payment}. Total: $${total.toFixed(2)}`
+      closeModal(); els.modalOk.removeAttribute('hidden')
+      cart = []; saveCart(); renderCart()
+
+    } catch (e) {
+      console.error(e); alert('Hubo un problema. Intenta de nuevo.')
+    } finally {
+      els.confirm.textContent = 'Confirmar Pedido \u2192'; els.confirm.disabled = false
     }
-
-    cartItems.innerHTML = cart.map(item => `
-      <div class="cart-item" data-id="${item.id}">
-        <span style="flex:1">${item.name}</span>
-        <div class="qty-controls">
-          <button class="qty-btn qty-minus" data-id="${item.id}">-</button>
-          <span class="qty-num">${item.qty}</span>
-          <button class="qty-btn qty-plus"  data-id="${item.id}">+</button>
-        </div>
-        <span style="min-width:52px;text-align:right;font-weight:700;color:var(--mocha)">
-          $${item.price * item.qty}
-        </span>
-      </div>
-    `).join('');
-
-    // qty buttons
-    document.querySelectorAll<HTMLButtonElement>('.qty-plus').forEach(b => {
-      b.addEventListener('click', () => {
-        const item = cart.find(i => i.id === Number(b.dataset.id));
-        if (item) { item.qty++; saveCart(); renderCart(); }
-      });
-    });
-    document.querySelectorAll<HTMLButtonElement>('.qty-minus').forEach(b => {
-      b.addEventListener('click', () => {
-        const idx = cart.findIndex(i => i.id === Number(b.dataset.id));
-        if (idx === -1) return;
-        if (cart[idx].qty > 1) { cart[idx].qty--; } else { cart.splice(idx, 1); }
-        saveCart(); renderCart();
-      });
-    });
-
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const iva      = subtotal * 0.16;
-    const total    = subtotal + iva;
-
-    subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-    ivaEl.textContent      = `$${iva.toFixed(2)}`;
-    totalEl.textContent    = `$${total.toFixed(2)}`;
-    cartSum.style.display  = 'block';
-    btnOrder.style.display = 'block';
-  }
-
-  // ?? ABRIR MODAL ??
-  document.getElementById('btn-order')?.addEventListener('click', () => {
-    const modal   = document.getElementById('modal-overlay') as HTMLElement;
-    const summary = document.getElementById('order-summary-modal') as HTMLElement;
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const iva      = subtotal * 0.16;
-    const total    = subtotal + iva;
-    summary.innerHTML = `
-      ${cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:4px">
-        <span>${i.name} x${i.qty}</span><span>$${i.price * i.qty}</span>
-      </div>`).join('')}
-      <hr style="margin:8px 0;border-color:var(--latte)"/>
-      <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--espresso)">
-        <span>Total (IVA inc.)</span><span style="color:var(--gold)">$${total.toFixed(2)}</span>
-      </div>`;
-    modal.style.display = 'flex';
-  });
-
-  document.getElementById('modal-close')?.addEventListener('click', () => {
-    (document.getElementById('modal-overlay') as HTMLElement).style.display = 'none';
-  });
-
-  // ?? CONFIRMAR PEDIDO ??
-  document.getElementById('btn-confirm')?.addEventListener('click', async () => {
-    const name    = (document.getElementById('input-name')  as HTMLInputElement).value.trim();
-    const table   = (document.getElementById('input-table') as HTMLInputElement).value.trim();
-    const payment = (document.querySelector('input[name="payment"]:checked') as HTMLInputElement)?.value;
-    if (!name || !table) { alert('Por favor completa tu nombre y mesa/direccion.'); return; }
-
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const total    = subtotal * 1.16;
-    const btn      = document.getElementById('btn-confirm') as HTMLButtonElement;
-    btn.textContent = 'Guardando...';
-    btn.disabled = true;
-
-    // Verificar si hay sesion activa
-    const { data: { user } } = await supabase.auth.getUser();
-
-    // Guardar pedido en Supabase
-    const { data: pedido, error: pedidoError } = await supabase
-      .from('pedidos')
-      .insert({
-        user_id:     user?.id ?? null,
-        total:       total,
-        status:      'pendiente',
-        mesa:        table,
-        metodo_pago: payment
-      })
-      .select()
-      .single();
-
-    if (pedidoError || !pedido) {
-      // Fallback a localStorage si falla Supabase
-      const order = {
-        id: crypto.randomUUID(), number: Date.now(),
-        customer: name, address: table, payment,
-        items: JSON.parse(JSON.stringify(cart)),
-        subtotal, iva: subtotal * 0.16, total,
-        date: new Date().toISOString(), status: 'pendiente'
-      };
-      const existing = JSON.parse(localStorage.getItem('isa-orders') ?? '[]');
-      localStorage.setItem('isa-orders', JSON.stringify([...existing, order]));
-    } else {
-      // Guardar items del pedido
-      await supabase.from('pedido_items').insert(
-        cart.map(i => ({
-          pedido_id:   pedido.id,
-          producto_id: i.id,
-          nombre:      i.name,
-          precio:      i.price,
-          cantidad:    i.qty
-        }))
-      );
-      // Tambien en localStorage para admin local
-      const order = {
-        id: pedido.id, number: Date.now(),
-        customer: name, address: table, payment,
-        items: JSON.parse(JSON.stringify(cart)),
-        subtotal, iva: subtotal * 0.16, total,
-        date: new Date().toISOString(), status: 'pendiente'
-      };
-      const existing = JSON.parse(localStorage.getItem('isa-orders') ?? '[]');
-      localStorage.setItem('isa-orders', JSON.stringify([...existing, order]));
-    }
-
-    const msg = document.getElementById('success-msg') as HTMLElement;
-    msg.textContent = `Gracias ${name}! Tu pedido llega a "${table}" y pagas con ${payment}. Total: $${total.toFixed(2)}`;
-    (document.getElementById('modal-overlay') as HTMLElement).style.display = 'none';
-    (document.getElementById('modal-success') as HTMLElement).style.display = 'flex';
-    cart = []; saveCart(); renderCart();
-    btn.textContent = 'Confirmar pedido';
-    btn.disabled = false;
-  });
+  })
 
   document.getElementById('btn-success-close')?.addEventListener('click', () => {
-    (document.getElementById('modal-success') as HTMLElement).style.display = 'none';
-  });
+    els.modalOk.setAttribute('hidden',''); document.body.style.overflow = ''
+  })
 
-  // ?? RENDER INICIAL (desde localStorage) ??
-  renderCart();
-
-  // ?? AUTH NAVBAR ??
+  // Auth
   async function checkAuth() {
-    const navAuth = document.getElementById('nav-auth') as HTMLElement;
-    const navUser = document.getElementById('nav-user') as HTMLElement;
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      navAuth.style.display = 'none';
-      navUser.style.display = 'flex';
-    } else {
-      navAuth.style.display = 'flex';
-      navUser.style.display = 'none';
-    }
+    const { data: { user } } = await supabase.auth.getUser()
+    ;(document.getElementById('nav-auth') as HTMLElement).style.display = user ? 'none' : 'flex'
+    ;(document.getElementById('nav-user') as HTMLElement).style.display = user ? 'flex' : 'none'
   }
 
   document.getElementById('btn-logout')?.addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = '/';
-  });
+    await supabase.auth.signOut(); window.location.href = '/'
+  })
 
-  checkAuth();
+  renderCart(); checkAuth()
 </script>
